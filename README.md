@@ -1,20 +1,23 @@
 # TODO
 [x] crear string de conexion **se supone que este esta en el app module con el patron repository se inyecta a traves se definen en el Typeorm en el for root y definir todo dentro de la clase @Module que la usara el main**
 [X] ejecutar el npm run start // para verificar que funcione sqlite 
-[]
-1. Connección
-2. Modelos - CLIENTE Y USUARIO
-3. Relaciones - Asociaciones
-4. Service Cliente - USUARIO Completo
-5. Controladores Cliente completo
-6. Rutas Cliente completo
-7. Service usuario create
-8. Controlador usuario create
-9. Ruta usuario post
-10. Validaciones mediante express-validator en usuario
-11. Update usuario ok
-12. ruta login con entrega de jwt
-13. delete bloqueado con validación de token y administrador
+[o] seguir con la capa service 
+
+1. [✓] Connección  
+2. [] Modelos - CATS // CLIENTE Y USUARIO
+    - [✓] CATS
+3. [] Relaciones - Asociaciones
+4. [] Service Cats - Cliente - USUARIO Completo
+    -[o] CATS
+5. [] Controladores Cliente completo
+6. [] Rutas Cliente completo
+7. [] Service usuario create
+8. [] Controlador usuario create
+9. [] Ruta usuario post
+10. [] Validaciones mediante express-validator en usuario
+11. [] Update usuario ok
+12. [] ruta login con entrega de jwt
+13. [] delete bloqueado con validación de token y administrador
 
 ## Description
 
