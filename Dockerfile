@@ -9,5 +9,7 @@ RUN mkdir -p /data
 # Establecer el directorio de trabajo
 WORKDIR /data
 
-# Comando por defecto (opcional)
-CMD ["sqlite3", "database.sqlite"]
+
+# Mantener el contenedor activo sin que SQLite corra en modo interactivo
+CMD ["tail", "-f", "/dev/null"]
+
