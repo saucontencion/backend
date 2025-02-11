@@ -1,5 +1,14 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
+enum BreedType {
+    Siamese = 'Siamese',
+    Persian = 'Persian',
+    MaineCoon = 'MaineCoon',
+    Bengal = 'Bengal',
+    Sphynx = 'Sphynx',
+    quiterril = 'quiterril'
+}
+
 @Entity()
 export class Cat {
     @PrimaryGeneratedColumn()
@@ -16,6 +25,6 @@ export class Cat {
     favoriteToys: string[];
     @Column('json',{nullable: true})
     nicknameForEnv: any;
-    @Column('enum', { enum: ['Siamese', 'Persian', 'MaineCoon', 'Bengal', 'Sphynx','quiterril'], nullable: true })
-    breedType: string;
+    @Column({ type: 'varchar', nullable: true }) // Usa 'varchar' en la base de datos
+    breedType: BreedType; // Usa el enum de TypeScript
 }

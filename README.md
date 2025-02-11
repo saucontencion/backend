@@ -1,7 +1,7 @@
 # TODO
-[] crear string de conexion **se supone que este esta en el app module con el patron repository se inyecta a traves se definen en el Typeorm en el for root y definir todo dentro de la clase @Module que la usara el main**
-
-
+[x] crear string de conexion **se supone que este esta en el app module con el patron repository se inyecta a traves se definen en el Typeorm en el for root y definir todo dentro de la clase @Module que la usara el main**
+[X] ejecutar el npm run start // para verificar que funcione sqlite 
+[]
 1. Connección
 2. Modelos - CLIENTE Y USUARIO
 3. Relaciones - Asociaciones
