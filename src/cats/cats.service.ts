@@ -17,23 +17,27 @@ export class CatsService {
     const newCat = { ...this.cats[0], id: this.cats.length + 1 };
     newCat.id = this.cats.length + 1;
     this.cats.push(newCat);
-    return  this.cats;
+    return  newCat;
   }
 
   findAll() {
-    return `This action returns all cats`;
+    return this.cats;
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} cat`;
+    const catfinded = this.cats.find((el)=> el.id==id);
+    return catfinded ;
   }
 
   update(id: number, updateCatDto: UpdateCatDto) {
-    return `This action updates a #${id} cat`;
+    let catupdate = this.cats[id];
+    catupdate = {...catupdate, ...updateCatDto};
+    return catupdate;
   }
 
   remove(id: number) {
-    return `This action removes a #${id} cat`;
+    this.cats.splice(id, 1);
+    return `Cat with id ${id} has been removed`;
   }
 }
 
