@@ -12,6 +12,7 @@
     -[o] CATS
         -[o] definir los servicios -> defini el servicio con un array en memoria, para que sea consumido por el controller o algo externos
         -> usar reposiory con la entidad, para interactuar con la base de datos
+            [✓] instanciar la clase y comprobar que este funcionando
         -[] realizar conexion service base datos
         -[] crud a base de datos
         -[] pasar la entidad al module de de Cats ForFeature
