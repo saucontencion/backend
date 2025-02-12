@@ -9,6 +9,10 @@
 3. [] Relaciones - Asociaciones
 4. [] Service Cats - Cliente - USUARIO Completo
     -[o] CATS
+        -[] definir los servicios 
+        -[] crud a base de datos
+        -[] pasar la entidad al module de de Cats ForFeature
+            -[] verificar en la base de datos que se alla creado la tabla
 5. [] Controladores Cliente completo
 6. [] Rutas Cliente completo
 7. [] Service usuario create
