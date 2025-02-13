@@ -13,12 +13,15 @@ export class CatsService {
   ];
   
 
-  create(createCatDto: CreateCatDto) {
-    const newCat = { ...this.cats[0], id: this.cats.length + 1 };
-    newCat.id = this.cats.length + 1;
+  create(createCatDto) { //agregar el tipo de :CreateCatDto despues
+    const newCat = createCatDto === null
+      ? { ...this.cats[0], id: 2 }  // Si no hay gatos, asignar id 1
+      : { ...createCatDto, id: this.cats.length + 1 };  // Si hay gatos, asignar id incrementado
+  
     this.cats.push(newCat);
-    return  newCat;
+    return newCat;
   }
+  
 
   findAll() {
     return this.cats;
@@ -41,5 +44,5 @@ export class CatsService {
   }
 }
 
-const catsService = new CatsService();
-console.log(catsService.create({} as CreateCatDto));
+/* const catsService = new CatsService();
+console.log(catsService.create({} as CreateCatDto)); */
