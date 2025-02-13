@@ -12,6 +12,18 @@ describe('CatsService', () => {
     }).compile();
 
     service = module.get<CatsService>(CatsService);
+    const createCatDtoentorno: CreateCatDto = {
+      name: 'New Cat',
+      age: 2,
+      breed: 'Breed 2',
+      code: 'Code 2',
+      isadopted: false,
+      favoriteToys: ['Toy 3'],
+      nicknameForEnv: { nickname: 'Nick 2' },
+      breedType: 'Persian',
+    };
+
+    const newCatentorno = service.create(createCatDtoentorno);
   });
 
   it('should be defined', () => {
@@ -33,7 +45,7 @@ describe('CatsService', () => {
 
       const newCat = service.create(createCatDto);
       expect(newCat).toBeDefined();
-      expect(newCat.id).toBe(2); // El ID debe ser 2 porque ya hay un gato en la lista
+      expect(newCat.id).toBe(3); // El ID debe ser 2 porque ya hay un gato en la lista
       expect(newCat.name).toBe('New Cat');
     });
   });
@@ -42,7 +54,7 @@ describe('CatsService', () => {
     it('should return all cats', () => {
       const cats = service.findAll();
       expect(cats).toBeDefined();
-      expect(cats.length).toBe(1); // Inicialmente, debe haber 2 gatos en la lista
+      expect(cats.length).toBe(2); // Inicialmente, debe haber 2 gatos en la lista
     });
   });
 
