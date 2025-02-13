@@ -12,9 +12,9 @@
      [o] CATS
         -[✓] definir los servicios -> defini el servicio con un array en memoria, para que sea consumido por el controller o algo externos
             [✓] instanciar la clase y comprobar que este funcionando
-            [0] relalizar pequeño testing
-        -[] realizar conexion service base datos 
-            [] inyectar el repository,usar reposiory con la entidad, para interactuar con la base de datos
+            [✓] relalizar pequeño testing
+        -[0] realizar conexion service base datos 
+            [0] inyectar el repository,usar reposiory con la entidad, para interactuar con la base de datos
         -[] crud a base de datos
         -[] pasar la entidad al module de de Cats ForFeature
 5. [] Controladores Cliente completo
