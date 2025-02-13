@@ -12,17 +12,17 @@ export class CatsController {
     return this.catsService.create(createCatDto);
   }
 
-  @Get()
+/*   @Get()
   findAll() {
     return this.catsService.findAll();
   }
-
+ */
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.catsService.findOne(+id);
   }
 
-  @Patch(':id')
+/*   @Patch(':id')
   update(@Param('id') id: string, @Body() updateCatDto: UpdateCatDto) {
     return this.catsService.update(+id, updateCatDto);
   }
@@ -30,5 +30,5 @@ export class CatsController {
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.catsService.remove(+id);
-  }
+  } */
 }
