@@ -41,6 +41,7 @@ export class CatsService {
   }
 
   update(id: number, updateCatDto: UpdateCatDto) {
+    return {name: 'Updated Cat'};
 /*     let catupdate = this.cats[id];
     catupdate = {...catupdate, ...updateCatDto};
     return catupdate; */
