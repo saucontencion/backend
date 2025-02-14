@@ -84,10 +84,11 @@ describe('CatsService', () => {
   });
 
   describe('remove', () => {
-    it('should remove a cat', () => {
-      const result = service.remove(1);
+    it('should remove a cat', async() => {
+      const result =  service.remove(1);
+      const findAll = await service.findAll();
       expect(result).toBe('Cat with id 1 has been removed');
-      expect(service.findAll().length).toBe(1); // La lista debería tener solo un gato después de la eliminación
+      expect(findAll.length).toBe(1); // La lista debería tener solo un gato después de la eliminación
     });
   });
 });
