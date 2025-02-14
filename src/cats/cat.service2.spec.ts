@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CatsService } from './cats.service';
-import { getRepositoryToken } from '@nestjs/typeorm';
+import { getRepositoryToken } from '@nestjs/typeorm';  // Si estás usando TypeORM
 import { Cat } from './entities/cat.entity';
 import { Repository } from 'typeorm';
 
