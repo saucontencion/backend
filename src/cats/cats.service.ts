@@ -35,23 +35,22 @@ export class CatsService {
   
 
 
-  async findOne(id: number) {
+  async findOne(id: number): Promise<Cat> {
     const catfinded =  await this.catsRepository.findOne({where:{id}});
     return catfinded ;
   }
 
-  update(id: number, updateCatDto: UpdateCatDto) {
-    return {name: 'Updated Cat'};
-/*     let catupdate = this.cats[id];
-    catupdate = {...catupdate, ...updateCatDto};
-    return catupdate; */
+  async update(id: number, updateCatDto: UpdateCatDto):Promise<Cat> {
+    const catfinded =  await this.catsRepository.findOne({where:{id}});
+    const catupdate = {...catfinded, ...updateCatDto};
+    return catupdate; 
   }
 
-  remove(id: number) {
-/*     this.cats.splice(id, 1);
-    return `Cat with id ${id} has been removed`; */
+  async remove(id: number):Promise<String> {
+    const cat = await this.catsRepository.findOne({where:{id}})
+    if (cat) {
+      await this.catsRepository.remove(cat)
+      return `Cat with id ${id} has been removed`;
+    }
   }
 }
-
-/* const catsService = new CatsService();
-console.log(catsService.create({} as CreateCatDto)); */

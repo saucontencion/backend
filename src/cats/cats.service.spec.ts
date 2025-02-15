@@ -72,12 +72,12 @@ describe('CatsService', () => {
   });
 
   describe('update', () => {
-    it('should update a cat', () => {
+    it('should update a cat',async () => {
       const updateCatDto: UpdateCatDto = {
         name: 'Updated Cat',
       };
 
-      const updatedCat = service.update(1, updateCatDto);
+      const updatedCat = await service.update(1, updateCatDto);
       expect(updatedCat).toBeDefined();
       expect(updatedCat.name).toBe('Updated Cat');
     });
