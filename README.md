@@ -18,14 +18,17 @@
             [✔] test a base de datos
         -[✓] pasar la entidad al module de de Cats ForFeature
         -[✔] crud a base de datos
-5. [o] Controladores Cliente completo
-6. [o] validation pipe, y test con postman a las rutas
-7. [] Service usuario create
-8. [] Controlador usuario create
-9. [] Ruta usuario post
-10. [] Validaciones mediante express-validator en usuario
-11. [] Update usuario ok
-12. [] ruta login con entrega de jwt
+5. [✔] Controladores Cliente completo
+     [✔] validation pipe, y test con postman a las rutas
+        [✔]postman,sin validation pipe
+        [] ✔class-vaidator,o class-transformer
+6.
+7. [✔] Service usuario create
+8. [✔] Controlador usuario create
+9. [✔] Ruta usuario post
+10. [✔] Validaciones mediante express-validator en usuario (class-validator y class-transformer)
+11. [✔] Update usuario ok
+12. [0] ruta login con entrega de jwt
 13. [] delete bloqueado con validación de token y administrador
 
 ## Description
