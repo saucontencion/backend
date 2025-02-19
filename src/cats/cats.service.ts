@@ -8,7 +8,9 @@ import { BreedType, Cat } from './entities/cat.entity';
 
 @Injectable()
 export class CatsService {
-  constructor(  @InjectRepository(Cat)
+
+  constructor( 
+    @InjectRepository(Cat)
     private readonly catsRepository: Repository<Cat>) {}
   
   async findAll(): Promise<Cat[]> {

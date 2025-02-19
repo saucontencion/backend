@@ -2,6 +2,7 @@ import { IsBoolean, IsInt, IsOptional, IsString, IsEnum, IsArray, IsObject } fro
 import { BreedType } from '../entities/cat.entity'; // Importa el enum BreedType si está en otro archivo
 
 export class CreateCatDto {
+    @IsOptional()
     @IsInt()
     id?: number;
 
@@ -10,12 +11,6 @@ export class CreateCatDto {
 
     @IsInt()
     age?: number;
-
-    @IsString()
-    breed?: string;
-
-    @IsString()
-    code?: string;
 
     @IsBoolean()
     isadopted?: boolean;

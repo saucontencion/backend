@@ -22,7 +22,7 @@ async function bootstrap() {
   const app = await NestFactory.createApplicationContext(AppModule); // Creación del contexto
   const catsService = app.get(CatsService); // Obtener el servicio inyectado por NestJS
   
-  const createCatDto: CreateCatDto = { name: 'Tommy', age: 5 };
+  const createCatDto: CreateCatDto = { name: 'Nenos', age: 5 };
   const createdCat = await catsService.create(createCatDto);
   console.log('Gato creado:', createdCat);
   

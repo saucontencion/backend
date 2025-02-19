@@ -28,6 +28,12 @@
 9. [✔] Ruta usuario post
 10. [✔] Validaciones mediante express-validator en usuario (class-validator y class-transformer)
 11. [✔] Update usuario ok
+
+# seccion 2da entida relacion
+1. [] agregar columna responsable a entidad mascota
+2. [] Crear entidad responsable (responsible)
+3. []
+
 12. [0] ruta login con entrega de jwt
 13. [] delete bloqueado con validación de token y administrador
 

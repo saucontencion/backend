@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, DeleteDateColumn } from 'typeorm';
 
 export enum BreedType {
     Siamese = 'Siamese',
@@ -17,16 +17,19 @@ export class Cat {
     name: string;
     @Column( {nullable: true})
     age: number;
-    @Column( {nullable: true})
-    breed: string;
-    @Column( {nullable: true})
-    code: string;
+    
     @Column( {nullable: true})
     isadopted: boolean;
+    
     @Column('simple-array', {nullable: true})
     favoriteToys: string[];
+    
     @Column('json',{nullable: true})
     nicknameForEnv: any;
+   
     @Column({ type: 'varchar', nullable: true }) // Usa 'varchar' en la base de datos
     breedType: BreedType; // Usa el enum de TypeScript
+
+    @DeleteDateColumn()
+    deletedAt: Date;
 }

@@ -8,7 +8,7 @@ async function bootstrap() {
   const catsService = app.get(CatsService);
 
   // Ejecutar el método 'create' manualmente
-  const createCatDto: CreateCatDto = { name: 'Tommy', age: 5 };
+  const createCatDto: CreateCatDto = { name: 'Neno', age: 5 };
   const createdCat = await catsService.create(createCatDto);
   console.log('Gato creado:', createdCat);
 
