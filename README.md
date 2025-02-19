@@ -22,7 +22,7 @@
      [✔] validation pipe, y test con postman a las rutas
         [✔]postman,sin validation pipe
         [] ✔class-vaidator,o class-transformer
-6.
+6. [✔] use prefix 
 7. [✔] Service usuario create
 8. [✔] Controlador usuario create
 9. [✔] Ruta usuario post
@@ -106,3 +106,6 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+## Comands
+ - interactuar con la base de datos cmd sqlite3 <nombre_del_archivo_BD>

@@ -49,7 +49,7 @@ export class CatsService {
   async remove(id: number):Promise<String> {
     const cat = await this.catsRepository.findOne({where:{id}})
     if (cat) {
-      await this.catsRepository.remove(cat)
+      await this.catsRepository.softDelete(id)
       return `Cat with id ${id} has been removed`;
     }
   }
