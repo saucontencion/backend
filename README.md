@@ -2,9 +2,9 @@
 [x] crear string de conexion **se supone que este esta en el app module con el patron repository se inyecta a traves se definen en el Typeorm en el for root y definir todo dentro de la clase @Module que la usara el main**
 [X] ejecutar el npm run start // para verificar que funcione sqlite 
 [o] seguir con la capa service 
-
+# 1° Entidad
 1. [✓] Connección  
-2. [] Modelos - CATS // CLIENTE Y USUARIO
+2. [] Modelos - CATS 
     - [✓] CATS
 3. [] Relaciones - Asociaciones
             -[✓] verificar en la base de datos que se alla creado la tabla
@@ -22,11 +22,13 @@
      [✔] validation pipe, y test con postman a las rutas
         [✔]postman,sin validation pipe
         [] ✔class-vaidator,o class-transformer
+
 6. [✔] use prefix 
 7. [✔] Service usuario create
 8. [✔] Controlador usuario create
 9. [✔] Ruta usuario post
 10. [✔] Validaciones mediante express-validator en usuario (class-validator y class-transformer)
+<!-- validacion DTOS -->
 11. [✔] Update usuario ok
 
 # seccion 2da entida relacion
@@ -34,8 +36,13 @@
 2. [] Crear entidad responsable (responsible)
 3. []
 
-12. [0] ruta login con entrega de jwt
-13. [] delete bloqueado con validación de token y administrador
+# login y autorizacion
+1. [] ruta login con entrega de jwt
+2. [] delete bloqueado con validación de token y administrador
+
+# prubas unitarias
+# exponer endpoint
+# Documentacion
 
 ## Description
 
@@ -115,3 +122,5 @@ Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
 
 ## Comands
  - interactuar con la base de datos cmd sqlite3 <nombre_del_archivo_BD>
+
+

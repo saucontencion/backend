@@ -12,7 +12,7 @@ async function bootstrap() {
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
-      forbidNonWhitelisted: true,
+      forbidNonWhitelisted: true,// Si se establece en true, en lugar de eliminar las propiedades no incluidas en la lista blanca, el validador lanzará una excepción.
       transform: true,
     })
   );
