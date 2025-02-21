@@ -1,26 +1,36 @@
 import { Injectable } from '@nestjs/common';
 import { CreateZookeeperDto } from './dto/create-zookeeper.dto';
 import { UpdateZookeeperDto } from './dto/update-zookeeper.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Zookeeper } from './entities/zookeeper.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class ZookeeperService {
-  create(createZookeeperDto: CreateZookeeperDto) {
-    return 'This action adds a new zookeeper';
+  
+  constructor(
+    @InjectRepository(Zookeeper)
+    private readonly zooRepository: Repository<Zookeeper> 
+  ) {}
+
+  async create(createZookeeperDto: CreateZookeeperDto) {
+    const newZoo = this.zooRepository.create(createZookeeperDto);
+    return await this.zooRepository.save(newZoo)
   }
 
   async findAll() {
-    return `This action returns all zookeeper`;
+    return await this.zooRepository.find();
   }
 
-  findOne(id: number) {
+  async findOne(id: number) {
     return `This action returns a #${id} zookeeper`;
   }
 
-  update(id: number, updateZookeeperDto: UpdateZookeeperDto) {
+  async update(id: number, updateZookeeperDto: UpdateZookeeperDto) {
     return `This action updates a #${id} zookeeper`;
   }
 
-  remove(id: number) {
+  async remove(id: number) {
     return `This action removes a #${id} zookeeper`;
   }
 }

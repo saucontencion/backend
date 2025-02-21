@@ -36,7 +36,7 @@
 1. [✔] Crear nuevo modulo // se podria crear otra entidad simplemente <!-- nest g res <nombre_recurso> -->
 2. [✔] Crear entidad responsable (Zoo)
 3. [✔] pasarla entidad a typeorm.forfeature
-4. [o] service, injectRepository y definir resposiory<Cat>
+4. [o] service, injectRepository y definir resposiory<Cat> <!-- usar el service para buscar si existe el zoo antes de crear el cat y quizas en otra parte -->
 5. [✔] inyectar zooservice en cats service[o] || inyectar el zoorepository
 
 # login y autorizacion

@@ -17,7 +17,7 @@ export class CatsService {
     private readonly zookeeperService: ZookeeperService 
   ) {}
   
-  async findAll(): Promise<{ zoo: String, cats: Cat[] }> {
+  async findAll(): Promise<{ zoo: Zookeeper[], cats: Cat[] }> {
     const zoo = await this.zookeeperService.findAll(); // Obtener todos los zoológicos
     const cats = await this.catsRepository.find(); // Obtener todos los gatos
     return { zoo, cats }; // Devolver ambos datos en un solo objeto
