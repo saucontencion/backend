@@ -1,4 +1,5 @@
-import { Entity, PrimaryGeneratedColumn, Column, DeleteDateColumn } from 'typeorm';
+import { Zookeeper } from 'src/zookeeper/entities/zookeeper.entity';
+import { Entity, PrimaryGeneratedColumn, Column, DeleteDateColumn, ManyToOne } from 'typeorm';
 
 export enum BreedType {
     Siamese = 'Siamese',
@@ -29,6 +30,12 @@ export class Cat {
    
     @Column({ type: 'varchar', nullable: true }) // Usa 'varchar' en la base de datos
     breedType: BreedType; // Usa el enum de TypeScript
+
+    @ManyToOne(()=>Zookeeper,(zookeeper)=>zookeeper.id, {
+        // cascade: true,
+        eager: true, // para que traiga las raza al hacer un findOne
+      })
+    zookeeper: Zookeeper
 
     @DeleteDateColumn()
     deletedAt: Date;

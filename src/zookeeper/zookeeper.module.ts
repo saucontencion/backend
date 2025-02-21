@@ -1,0 +1,14 @@
+import { Module } from '@nestjs/common';
+import { ZookeeperService } from './zookeeper.service';
+import { ZookeeperController } from './zookeeper.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Zookeeper } from './entities/zookeeper.entity';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Zookeeper])
+  
+] ,
+  controllers: [ZookeeperController],
+  providers: [ZookeeperService],
+})
+export class ZookeeperModule {}

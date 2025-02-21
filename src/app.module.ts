@@ -3,14 +3,17 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CatsModule } from './cats/cats.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ZookeeperModule } from './zookeeper/zookeeper.module';
 @Module({
-  imports: [CatsModule,
+  imports: [
     TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'database.sqlite',
       entities: [__dirname + '/**/*.entity{.ts,.js}'], // igual pude colocar  autoLoadEntities: true
       synchronize: true,
     }),
+    CatsModule,
+    ZookeeperModule,
   ],
   controllers: [AppController],
   providers: [AppService],

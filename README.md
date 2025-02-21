@@ -31,10 +31,12 @@
 <!-- validacion DTOS -->
 11. [✔] Update usuario ok
 
-# seccion 2da entida relacion
-1. [] agregar columna responsable a entidad mascota
-2. [] Crear entidad responsable (responsible)
-3. []
+# seccion - Relaciones SQL
+
+1. [✔] Crear nuevo modulo // se podria crear otra entidad simplemente <!-- nest g res <nombre_recurso> -->
+2. [✔] Crear entidad responsable (Zoo)
+3. [✔] pasarla entidad a typeorm.forfeature
+4. [] service, injectRepository y definir resposiory<Cat>
 
 # login y autorizacion
 1. [] ruta login con entrega de jwt
