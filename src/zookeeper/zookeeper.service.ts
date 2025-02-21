@@ -8,7 +8,7 @@ export class ZookeeperService {
     return 'This action adds a new zookeeper';
   }
 
-  findAll() {
+  async findAll() {
     return `This action returns all zookeeper`;
   }
 

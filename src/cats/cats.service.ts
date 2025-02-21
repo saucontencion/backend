@@ -5,16 +5,22 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { CreateCatDto } from './dto/create-cat.dto';
 import { UpdateCatDto } from './dto/update-cat.dto';
 import { BreedType, Cat } from './entities/cat.entity';
+import { ZookeeperService } from 'src/zookeeper/zookeeper.service';
+import { Zookeeper } from 'src/zookeeper/entities/zookeeper.entity';
 
 @Injectable()
 export class CatsService {
 
   constructor( 
     @InjectRepository(Cat)
-    private readonly catsRepository: Repository<Cat>) {}
+    private readonly catsRepository: Repository<Cat>,
+    private readonly zookeeperService: ZookeeperService 
+  ) {}
   
-  async findAll(): Promise<Cat[]> {
-    return await this.catsRepository.find();
+  async findAll(): Promise<{ zoo: String, cats: Cat[] }> {
+    const zoo = await this.zookeeperService.findAll(); // Obtener todos los zoológicos
+    const cats = await this.catsRepository.find(); // Obtener todos los gatos
+    return { zoo, cats }; // Devolver ambos datos en un solo objeto
   }
   
   async create(createCatDto: CreateCatDto): Promise<Cat> {

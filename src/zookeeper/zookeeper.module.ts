@@ -5,10 +5,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Zookeeper } from './entities/zookeeper.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Zookeeper])
-  
-] ,
+  imports: [TypeOrmModule.forFeature([Zookeeper])] ,
   controllers: [ZookeeperController],
   providers: [ZookeeperService],
+  exports: [ZookeeperService]
 })
 export class ZookeeperModule {}

@@ -36,7 +36,8 @@
 1. [✔] Crear nuevo modulo // se podria crear otra entidad simplemente <!-- nest g res <nombre_recurso> -->
 2. [✔] Crear entidad responsable (Zoo)
 3. [✔] pasarla entidad a typeorm.forfeature
-4. [] service, injectRepository y definir resposiory<Cat>
+4. [o] service, injectRepository y definir resposiory<Cat>
+5. [✔] inyectar zooservice en cats service[o] || inyectar el zoorepository
 
 # login y autorizacion
 1. [] ruta login con entrega de jwt
