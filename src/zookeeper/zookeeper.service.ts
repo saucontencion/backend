@@ -22,8 +22,11 @@ export class ZookeeperService {
     return await this.zooRepository.find();
   }
 
-  async findOne(id: number) {
-    return `This action returns a #${id} zookeeper`;
+  async findOne(name: object) {
+    console.log({ name }); // Verifica el valor de name antes de la consulta
+    let finded = await this.zooRepository.findOneBy(name);
+    console.log(finded); // Verifica el resultado de la consulta
+    return finded;
   }
 
   async update(id: number, updateZookeeperDto: UpdateZookeeperDto) {
