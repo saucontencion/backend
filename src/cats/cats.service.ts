@@ -33,9 +33,9 @@ export class CatsService {
     if (!createCatDto.name || !createCatDto.age) {
       throw new BadRequestException('Faltan campos requeridos en el DTO (name, age)');
     }
-
+    const zookeeper = await this.zookeeperService.findOne({name:createCatDto.zookeeper})
     // Crear una nueva instancia de la entidad Cat usando el DTO recibido
-    const newCat = this.catsRepository.create(createCatDto);
+    const newCat = this.catsRepository.create({...createCatDto,zookeeper});
 
     // Guardar la nueva entidad en la base de datos
     return await this.catsRepository.save(newCat);
@@ -50,8 +50,9 @@ export class CatsService {
 
   async update(id: number, updateCatDto: UpdateCatDto):Promise<Cat> {
     const catfinded =  await this.catsRepository.findOne({where:{id}});
-    const catupdate = {...catfinded, ...updateCatDto};
-    return catupdate; 
+    let zookeeper=  await this.zookeeperService.findOne({name:updateCatDto.zookeeper})
+    const catupdate = {...catfinded, ...updateCatDto,zookeeper};
+    return this.catsRepository.save(catupdate); 
   }
 
   async remove(id: number):Promise<String> {

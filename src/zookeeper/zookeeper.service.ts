@@ -22,9 +22,9 @@ export class ZookeeperService {
     return await this.zooRepository.find();
   }
 
-  async findOne(name: object) {
-    console.log({ name }); // Verifica el valor de name antes de la consulta
-    let finded = await this.zooRepository.findOneBy(name);
+  async findOne(esunobject_novalidado: object) {
+    console.log({ esunobject_novalidado }); // Verifica el valor de name antes de la consulta
+    let finded = await this.zooRepository.findOneBy(esunobject_novalidado);
     console.log(finded); // Verifica el resultado de la consulta
     return finded;
   }
@@ -34,6 +34,6 @@ export class ZookeeperService {
   }
 
   async remove(id: number) {
-    return `This action removes a #${id} zookeeper`;
+    return this.zooRepository.softDelete(id);
   }
 }

@@ -18,8 +18,8 @@ export class ZookeeperController {
   }
 
   @Get(':id')
-  findOne( @Param('id') id: number , @Body()  name: object) {
-    return this.zookeeperService.findOne(name);
+  findOne( @Param('id') id: number , @Body()  pack: object) {
+    return this.zookeeperService.findOne(pack);
   }
 
   @Patch(':id')
