@@ -38,7 +38,7 @@
 3. [✔] pasarla entidad a typeorm.forfeature
 4. [o] service, injectRepository y definir resposiory<Cat> <!-- usar el service para buscar si existe el zoo antes de crear el cat y quizas en otra parte -->
 5. [✔] inyectar zooservice en cats service[o] || inyectar el zoorepository
-
+<!-- end video 1 -->
 # login y autorizacion
 1. [] ruta login con entrega de jwt
 2. [] delete bloqueado con validación de token y administrador

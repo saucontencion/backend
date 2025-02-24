@@ -14,7 +14,7 @@ export class CatsService {
   constructor( 
     @InjectRepository(Cat)
     private readonly catsRepository: Repository<Cat>,
-    private readonly zookeeperService: ZookeeperService 
+    private readonly zookeeperService: ZookeeperService // es mas acertado llamar a un repository y al service en el controller
   ) {}
   
   async findAll(): Promise<{ zoo: Zookeeper[], cats: Cat[] }> {
