@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { CatsModule } from './cats/cats.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ZookeeperModule } from './zookeeper/zookeeper.module';
+import { UsersModule } from './users/users.module';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
@@ -14,6 +15,7 @@ import { ZookeeperModule } from './zookeeper/zookeeper.module';
     }),
     CatsModule,
     ZookeeperModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
