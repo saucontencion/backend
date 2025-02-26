@@ -1,9 +1,0 @@
-# el contendor queda corriendo CMD ["tail", "-f", "/dev/null"]
-que hace que el contenedor se quede corriendo y no se cierre.
-# mañana hay que probar si puedo ejecutar nestjs, y crear una tabla
-- nest se deberia conectar por la configuracion de app module, y nose si hay que hacer el 
-string de conexion , se hizo ormconfig.json y app module typeorm module .forRoot
-
-[]leer lo que chatgpt lo que hace el comando CMD
---typeorm estoy usando con sqlite3
-[o] tarea de hoy primer video de blueweb

@@ -1,4 +1,5 @@
 # TODO - Desarrollo de Funcionalidades de Usuarios y Autenticación
+# login and registrer
 
 A continuación se presenta la lista de tareas a realizar, con estimaciones de tiempo para cada una y sugerencias de mensajes de commit. Este plan ayudará a organizar y documentar el desarrollo de forma profesional.
 
@@ -14,12 +15,15 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
         -[✔] verificar en la base de datos que se alla creado la tabla
 - [o] Implementar el servicio `UsersService` con métodos esenciales (crear, buscar, actualizar, eliminar).  
           -[✔] definir los servicios -> definir el servicio con un array en memoria una propiedad de tipo entidad, para que sea consumido por el controller o algo externos
-            [] instanciar la clase y comprobar que este funcionando
-            [] relalizar pequeño testing
-        -[] realizar conexion service base datos 
+            [x] instanciar la clase y comprobar que este funcionando
+            [x] relalizar pequeño testing
+        -[x] realizar conexion service base datos 
             [] inyectar el repository,usar reposiory con la entidad, para interactuar con la base de datos
-            [] test a base de datos
-        -[] crud a base de datos
+            [x] test a base de datos
+        -[✔] crud a base de datos, para el login necesito solo el create y el login
+        -[✔] el controlador de users puede que no se valla usar
+- [✔] User-dto
+- [✔] expotar el módulo TypeOrmModule 
 
 **Commit sugerido:**  
 `feat(users): crear módulo, entidad y servicio básicos`
@@ -30,6 +34,7 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 **Estimado:** 15-20 minutos  
 **Tareas:**
 - Crear el módulo `auth`.
+- [] importar el UsersModule en auth
 - Desarrollar el controlador `AuthController` para gestionar las rutas de autenticación.
 
 **Commit sugerido:**  

@@ -9,7 +9,7 @@ import { ZookeeperModule } from 'src/zookeeper/zookeeper.module';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Cat]),
-    ZookeeperModule
+  ZookeeperModule
 ],
   controllers: [CatsController],
   providers: [CatsService],

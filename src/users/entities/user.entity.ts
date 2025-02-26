@@ -1,9 +1,10 @@
-import { Entity, PrimaryColumn, Column, DeleteDateColumn } from "typeorm";
+import { IsOptional } from "class-validator";
+import { Entity, PrimaryColumn, Column, DeleteDateColumn, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class User {
 
-    @PrimaryColumn()
+    @PrimaryGeneratedColumn()
     id:number
 
     @Column({length:500})
@@ -11,4 +12,13 @@ export class User {
 
     @Column({ unique: true, nullable: false })
     email:string
-}
+   
+    @Column({ nullable: false })
+    password: string;
+  
+    @Column({ default: "user" })
+    rol: string;
+
+    @DeleteDateColumn({nullable:true})
+    deletedAt?: Date;
+  }

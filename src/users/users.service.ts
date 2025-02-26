@@ -5,12 +5,16 @@ import { User } from './entities/user.entity';
 
 @Injectable()
 export class UsersService {
-  private readonly users: User[]= [{id:1, name:"estrong",email:"mail1@gmail.com"},{id:2, name:"dis",email:"mail2@mail.com"}] 
+  private readonly users: User[]= [{id:1, name:"estrong",email:"mail1@gmail.com",password:"abc123",rol:"User"},{id:2, name:"dis",email:"mail2@mail.com",password:"abc123",rol:"Admin"}] 
 
   create(createUserDto: CreateUserDto) {
     let iter = this.users.length +1
-    const newUser = {id: iter, name:`create`,email: `mail${iter}@gmail.xom`}
+    const newUser = {id: iter, name:`create`,email: `mail${iter}@gmail.xom`,password:"abc123"}
     return this.users ;
+  }
+
+  findbyEmail(email:string) : User| undefined {
+    return this.users.find(user => user.email == email)
   }
 
   findAll() {
