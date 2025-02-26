@@ -7,7 +7,10 @@
 2. [] Modelos - CATS 
     - [✓] CATS
 3. [] Relaciones - Asociaciones
+            -[✔] registrar la entidad
+                -[✓] pasar la entidad al module de de Cats ForFeature
             -[✓] verificar en la base de datos que se alla creado la tabla
+            
 4. [x] Service Cats - Cliente - USUARIO Completo
      [✔] CATS
         -[✓] definir los servicios -> defini el servicio con un array en memoria, para que sea consumido por el controller o algo externos
@@ -16,7 +19,6 @@
         -[✓] realizar conexion service base datos 
             [✔] inyectar el repository,usar reposiory con la entidad, para interactuar con la base de datos
             [✔] test a base de datos
-        -[✓] pasar la entidad al module de de Cats ForFeature
         -[✔] crud a base de datos
 5. [✔] Controladores Cliente completo
      [✔] validation pipe, y test con postman a las rutas

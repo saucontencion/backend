@@ -9,14 +9,16 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 **Tareas:**
 - [✔] Crear el módulo `users` con su estructura básica.
 - [✔] Definir la entidad `User` (atributos recomendados: id, nombre, email, etc.).
+    [✔] registrar la entidad
+        -[✔] pasar la entidad al module de de Cats ForFeature
+        -[✔] verificar en la base de datos que se alla creado la tabla
 - [o] Implementar el servicio `UsersService` con métodos esenciales (crear, buscar, actualizar, eliminar).  
-          -[] definir los servicios -> definir el servicio con un array en memoria, para que sea consumido por el controller o algo externos
+          -[✔] definir los servicios -> definir el servicio con un array en memoria una propiedad de tipo entidad, para que sea consumido por el controller o algo externos
             [] instanciar la clase y comprobar que este funcionando
             [] relalizar pequeño testing
         -[] realizar conexion service base datos 
             [] inyectar el repository,usar reposiory con la entidad, para interactuar con la base de datos
             [] test a base de datos
-        -[] pasar la entidad al module de de Cats ForFeature
         -[] crud a base de datos
 
 **Commit sugerido:**  
