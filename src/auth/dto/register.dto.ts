@@ -1,3 +1,4 @@
+import { Transform } from "class-transformer"
 import { IsEmail, IsString, MinLength } from "class-validator"
 
 export class registerDto {
@@ -5,6 +6,7 @@ export class registerDto {
     @IsString()
     name:string
    
+    @Transform(({value}) => value.trim())
     @IsString()
     @MinLength(6)
     password:string 

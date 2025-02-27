@@ -8,12 +8,11 @@ export class AuthService {
         private readonly userservice:UsersService
     ) {}
 
-    login(loginDto){
-        this.userservice.findbyEmail(loginDto)
-        return "holiis"
+    async login(loginDto){
+        return await this.userservice.findbyEmail(loginDto)
     }
-    register(registerDto){
-        this.userservice.create(registerDto)
-        return "register"
+    async register(registerDto){
+        return await this.userservice.create(registerDto)
+        
     }
 }
