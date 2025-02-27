@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { UsersService } from 'src/users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import * as bcryptjs from "bcryptjs"
 
 @Injectable()
 export class AuthService {
@@ -15,12 +16,12 @@ export class AuthService {
     }
     
     async register( register :RegisterDto){
-        const {email} = register;
+        const {name,password,email} = register;
         const user = await this.userservice.findbyEmail(email) 
         if (user) {
             throw new BadRequestException(" ya existe")
         }
-        return await this.userservice.create(register)
+        return await this.userservice.create({...register, password: await bcryptjs.hash(password,10)})
         
     }
 }

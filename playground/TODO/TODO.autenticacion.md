@@ -56,8 +56,8 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 ## 4. Hash de Contraseña
 **Estimado:** 10-15 minutos  
 **Tareas:**
-- [o] Instalar e integrar una librería para hashear contraseñas (por ejemplo, bcrypt).
-- [] Modificar el proceso de registro para almacenar contraseñas de forma segura utilizando hash.
+- [✔] Instalar e integrar una librería para hashear contraseñas (por ejemplo, bcrypt).
+- [✔] Modificar el proceso de registro para almacenar contraseñas de forma segura utilizando hash.
 
 **Commit sugerido:**  
 `chore(auth): agregar hash de contraseñas con bcrypt`
