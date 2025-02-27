@@ -67,8 +67,8 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 ## 5. Autenticación (Login)
 **Estimado:** 10-15 minutos  
 **Tareas:**
-- Crear la ruta y la lógica de login en `AuthController`.
-- Validar las credenciales del usuario utilizando `UsersService` y la verificación del hash de contraseña.
+- [✔] Crear la ruta y la lógica de login en `AuthController`.
+- [✔] Validar las credenciales(supongo: email & password) del usuario utilizando `UsersService` y la verificación del hash de contraseña.
 
 **Commit sugerido:**  
 `feat(auth): implementar endpoint de login con validación de credenciales`

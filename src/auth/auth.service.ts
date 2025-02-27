@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from 'src/users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -12,9 +12,16 @@ export class AuthService {
     ) {}
 
     async login({email,password}:LoginDto){
-        return await this.userservice.findbyEmail(email)
+        const user = await this.userservice.findbyEmail(email)
+        if (!user) {
+            throw new UnauthorizedException("Invalid email");
+        }
+        const booleanPasword = await bcryptjs.compare(password, user.password)
+        if (!booleanPasword){
+            throw new UnauthorizedException("invalid password")
+        }
+        return  {...user,msg :"(auth): implementar endpoint de login con validación de credenciales", status: 200}
     }
-    
     async register( register :RegisterDto){
         const {name,password,email} = register;
         const user = await this.userservice.findbyEmail(email) 
