@@ -78,8 +78,10 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 ## 6. Integración de JWT
 **Estimado:** 10-15 minutos  
 **Tareas:**
-- Configurar la generación y firma de tokens JWT.
-- Modificar el proceso de login para emitir un token JWT tras la autenticación exitosa.
+- [✔] Configurar la generación y firma de tokens JWT.
+  - [✔] Agregar jwtModule a authmodule
+- [✔] Modificar el proceso de login para emitir un token JWT tras la autenticación exitosa.
+  - [✔] agregar jwtservice al constructor
 
 **Commit sugerido:**  
 `feat(auth): integrar JWT para generación de tokens`
