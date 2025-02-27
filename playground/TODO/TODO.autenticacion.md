@@ -37,7 +37,6 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 - [✔] importar el UsersModule en auth
 - [✔] crear Dto
 - [✔] Desarrollar el controlador `AuthController` para gestionar las rutas de autenticación.
-
 **Commit sugerido:**  
 `feat(auth): crear módulo y controlador de autenticación`
 
@@ -46,8 +45,8 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 ## 3. Registro de Usuarios
 **Estimado:** 15-20 minutos  
 **Tareas:**
-- Añadir la ruta y lógica para el registro de nuevos usuarios en `AuthController`.
-- Integrar `UsersService` para almacenar el usuario registrado.
+- [✔] Añadir la ruta y lógica para el registro de nuevos usuarios en `AuthController`.
+- [✔] Integrar `UsersService` para almacenar el usuario registrado.
 
 **Commit sugerido:**  
 `feat(auth): implementar endpoint de registro de usuario`
@@ -57,8 +56,8 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 ## 4. Hash de Contraseña
 **Estimado:** 10-15 minutos  
 **Tareas:**
-- Instalar e integrar una librería para hashear contraseñas (por ejemplo, bcrypt).
-- Modificar el proceso de registro para almacenar contraseñas de forma segura utilizando hash.
+- [o] Instalar e integrar una librería para hashear contraseñas (por ejemplo, bcrypt).
+- [] Modificar el proceso de registro para almacenar contraseñas de forma segura utilizando hash.
 
 **Commit sugerido:**  
 `chore(auth): agregar hash de contraseñas con bcrypt`

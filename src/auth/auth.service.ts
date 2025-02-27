@@ -1,5 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { UsersService } from 'src/users/users.service';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
 
 @Injectable()
 export class AuthService {
@@ -8,11 +10,17 @@ export class AuthService {
         private readonly userservice:UsersService
     ) {}
 
-    async login(loginDto){
-        return await this.userservice.findbyEmail(loginDto)
+    async login({email,password}:LoginDto){
+        return await this.userservice.findbyEmail(email)
     }
-    async register(registerDto){
-        return await this.userservice.create(registerDto)
+    
+    async register( register :RegisterDto){
+        const {email} = register;
+        const user = await this.userservice.findbyEmail(email) 
+        if (user) {
+            throw new BadRequestException(" ya existe")
+        }
+        return await this.userservice.create(register)
         
     }
 }
