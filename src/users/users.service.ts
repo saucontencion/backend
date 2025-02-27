@@ -18,8 +18,8 @@ export class UsersService {
     return newUser ;
   }
 
-  async findbyEmail(email:string) : Promise<User[]>| undefined {
-    const finded = await this.userRepository.findBy({email})
+  async findbyEmail(email:string) : Promise<User>| undefined {
+    const finded = await this.userRepository.findOneBy({email})
     return finded
   }
 
