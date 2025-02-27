@@ -14,7 +14,8 @@ export class UsersService {
   }
 
   findbyEmail(email:string) : User| undefined {
-    return this.users.find(user => user.email == email)
+    console.log(this.users.find(user => user.email == email))
+    return 
   }
 
   findAll() {

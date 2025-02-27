@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { UsersService } from 'src/users/users.service';
 
 @Injectable()
@@ -11,9 +10,10 @@ export class AuthService {
 
     login(loginDto){
         this.userservice.findbyEmail(loginDto)
-        return
+        return "holiis"
     }
-    signup(signupDto){
-        this.userservice.create(signupDto)
+    register(registerDto){
+        this.userservice.create(registerDto)
+        return "register"
     }
 }

@@ -33,9 +33,10 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 ## 2. Auth (Módulo y Controlador)
 **Estimado:** 15-20 minutos  
 **Tareas:**
-- Crear el módulo `auth`.
-- [] importar el UsersModule en auth
-- Desarrollar el controlador `AuthController` para gestionar las rutas de autenticación.
+- [✔] Crear el módulo `auth`.
+- [✔] importar el UsersModule en auth
+- [✔] crear Dto
+- [✔] Desarrollar el controlador `AuthController` para gestionar las rutas de autenticación.
 
 **Commit sugerido:**  
 `feat(auth): crear módulo y controlador de autenticación`
