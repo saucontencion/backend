@@ -22,7 +22,7 @@ export class AuthService {
         if (!booleanPasword){
             throw new UnauthorizedException("invalid password")
         }
-        const payload = {email: user.email};
+        const payload = {email: user.email,role:user.role};
         const jwt = await this.jwtService.signAsync(payload)
         return  {...user, jwt}
     }

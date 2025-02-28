@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Post, Request, UseGuards } from '@nestjs/common';
 import { LoginDto } from './dto/login.dto';
-
+import {RequestWithUser} from '../common/interfaces/requestWithUsers'
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { AuthGuard } from './guard/auth/auth.guard';
@@ -22,7 +22,7 @@ export class AuthController {
 
     @Get("profile")
     @UseGuards(AuthGuard)
-    profile(@Request() req){
+    profile(@Request() req: RequestWithUser ){
 
         return req.user
     }
