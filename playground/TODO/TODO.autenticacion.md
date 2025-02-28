@@ -91,8 +91,11 @@ A continuación se presenta la lista de tareas a realizar, con estimaciones de t
 ## 7. Autorización (Guard)
 **Estimado:** 10-15 minutos  
 **Tareas:**
-- Crear un guard (por ejemplo, `JwtAuthGuard`) que valide la presencia y validez del JWT en las peticiones.
-- Aplicar el guard en las rutas que requieren autorización.
+- [✔] Crear un guard (por ejemplo, `JwtAuthGuard`) que valide la presencia y validez del JWT en las peticiones.
+  - [✔] extraer request y token from context
+  - [✔] crear la propiedad jwtService
+  - [✔] agregar campos al request para la comunicacion
+- [o] Aplicar el guard en las rutas que requieren autorización.
 
 **Commit sugerido:**  
 `feat(auth): implementar guard de autorización con JWT`
