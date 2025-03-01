@@ -4,6 +4,8 @@ import {RequestWithUser} from '../common/interfaces/requestWithUsers'
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { AuthGuard } from './guard/auth/auth.guard';
+import { Roles } from './decorators/roles.decorators';
+import { Role } from 'src/common/enum/role.enum';
 
 @Controller('auth')
 export class AuthController {
@@ -20,6 +22,8 @@ export class AuthController {
         return this.authService.register(registerDto)
     }
 
+
+    @Roles(Role.User)
     @Get("profile")
     @UseGuards(AuthGuard)
     profile(@Request() req: RequestWithUser ){

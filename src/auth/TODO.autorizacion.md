@@ -3,9 +3,9 @@
 ## 📌 Tareas
 
 ### ✅ User Role y JWT Payload (⏳ ~10 min)
-- [ ] Definir la estructura del payload de JWT con el rol del usuario.
-- [ ] Modificar el servicio de autenticación para incluir `role` en el token.
-- [ ] Validar que el `role` se agregue correctamente en el `access_token`.
+- [✔] Definir la estructura del payload de JWT con el rol del usuario.
+- [✔] Modificar el servicio de autenticación para incluir `role` en el token.
+- [x] Validar que el `role` se agregue correctamente en el `access_token`.
 
 💾 **Commit sugerido:** `feat(auth): incluir rol en el payload de JWT`
 
@@ -21,15 +21,15 @@
 ---
 
 ### ✅ Decorador personalizado (⏳ ~10 min)
-- [ ] Crear un decorador `@Roles(roles: string[])` para definir permisos en controladores.
-- [ ] Hacer que este decorador guarde los roles en los metadatos de los métodos.
+- [✔] Crear un decorador `@Roles('roles')`ya sea,rol,user. para definir permisos en controladores.
+- [✔] Hacer que este decorador guarde los roles en los metadatos de los métodos.
 
 💾 **Commit sugerido:** `feat(decorators): crear decorador @Roles para permisos`
 
 ---
 
 ### ✅ Roles Guard (⏳ ~15 min)
-- [ ] Crear un `RolesGuard` que use el decorador `@Roles`.
+- [o] Crear un `RolesGuard` que use el decorador `@Roles`.
 - [ ] Implementar `CanActivate` para validar si el usuario tiene el rol requerido.
 - [ ] Aplicar el guard a los controladores protegidos.
 
