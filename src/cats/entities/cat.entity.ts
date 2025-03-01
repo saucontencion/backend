@@ -1,14 +1,6 @@
 import { Zookeeper } from 'src/zookeeper/entities/zookeeper.entity';
 import { Entity, PrimaryGeneratedColumn, Column, DeleteDateColumn, ManyToOne } from 'typeorm';
-
-export enum BreedType {
-    Siamese = 'Siamese',
-    Persian = 'Persian',
-    MaineCoon = 'MaineCoon',
-    Bengal = 'Bengal',
-    Sphynx = 'Sphynx',
-    quiterril = 'quiterril'
-}
+import { BreedType } from 'src/common/enum/breedType.enum';
 
 @Entity()
 export class Cat {

@@ -1,7 +1,8 @@
 import { IsBoolean, IsInt, IsOptional, IsString, IsEnum, IsArray, IsObject, isString } from 'class-validator';
-import { BreedType } from '../entities/cat.entity'; // Importa el enum BreedType si está en otro archivo
+import { BreedType } from 'src/common/enum/breedType.enum';
 
 // no estan funcionando, in opcional el ?, debe ser algo de la whithe list
+// res: el ? es para typescript mientras validator es para los quien lo llame
 export class CreateCatDto {
     @IsOptional()
     @IsInt()
