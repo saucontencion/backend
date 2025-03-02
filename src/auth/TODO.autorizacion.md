@@ -29,17 +29,19 @@
 ---
 
 ### ✅ Roles Guard (⏳ ~15 min)
-- [o] Crear un `RolesGuard` que use el decorador `@Roles`.
-- [ ] Implementar `CanActivate` para validar si el usuario tiene el rol requerido.
-- [ ] Aplicar el guard a los controladores protegidos.
+- [✔] Crear un `RolesGuard` que use el decorador `@Roles`.
+- [✔] Implementar `CanActivate` para validar si el usuario tiene el rol requerido.
+    - [✔] implementar modulo reflector para acceder a los metadatos 
+    - [✔] comparar el rol del decorador con el del request
+- [✔] Aplicar el guard a los controladores protegidos.
 
 💾 **Commit sugerido:** `feat(guards): implementar RolesGuard para verificar permisos`
 
 ---
 
 ### ✅ Enum para Roles (⏳ ~10 min)
-- [ ] Crear un `enum` con los roles disponibles (`Admin`, `User`, etc.).
-- [ ] Usar el `enum` en `@Roles()` y `RolesGuard` para evitar errores de string.
+- [✔] Crear un `enum` con los roles disponibles (`Admin`, `User`, etc.).
+- [✔] Usar el `enum` en `@Roles()` y `RolesGuard` para evitar errores de string.
 
 💾 **Commit sugerido:** `refactor(auth): definir enum para roles de usuario`
 

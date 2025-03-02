@@ -6,6 +6,7 @@ import { RegisterDto } from './dto/register.dto';
 import { AuthGuard } from './guard/auth/auth.guard';
 import { Roles } from './decorators/roles.decorators';
 import { Role } from 'src/common/enum/role.enum';
+import { RolesGuard } from './guard/roles.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -23,9 +24,9 @@ export class AuthController {
     }
 
 
-    @Roles(Role.User)
     @Get("profile")
-    @UseGuards(AuthGuard)
+    @Roles(Role.User)
+    @UseGuards(AuthGuard, RolesGuard)
     profile(@Request() req: RequestWithUser ){
 
         return req.user
