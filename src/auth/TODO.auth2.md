@@ -9,6 +9,8 @@
 
 ## 2. Enum Roles en Entidad
 - [ ] Crear un enum para definir los roles dentro de la entidad.
+    - [✔] consumir el enum
+    - [✔] type:'enum', role: Role;
 - [ ] **Posible commit**: `feat: Crear enum de roles en la entidad`
 
 ## 3. Rol Admin con Privilegios

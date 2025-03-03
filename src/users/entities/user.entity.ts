@@ -1,4 +1,5 @@
 import { IsOptional } from "class-validator";
+import { Role } from "src/common/enum/role.enum";
 import { Entity, PrimaryColumn, Column, DeleteDateColumn, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
@@ -16,8 +17,8 @@ export class User {
     @Column({ nullable: false, select:false })
     password: string;
   
-    @Column({ default: "user" })
-    role: string;
+    @Column({ type:'enum' ,default: Role.User , enum: Role})
+    role: Role;
 
     @DeleteDateColumn({nullable:true})
     deletedAt?: Date;
