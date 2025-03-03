@@ -5,6 +5,7 @@ import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { Auth } from './decorators/auth.decorators';
 import { Role } from '../common/enum/role.enum';
+import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
 
 @Controller('auth')
 export class AuthController {
@@ -23,9 +24,9 @@ export class AuthController {
 
 
     @Get("profile")
-    @Auth(Role.Admin)
-    profile(@Request() req: RequestWithUser ){
+    @Auth(Role.User)
+    profile(@ActiveUser() user: RequestWithUser ){
 
-        return req.user
+        return user
     }
 }

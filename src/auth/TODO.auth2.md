@@ -14,12 +14,12 @@
 - [ ] **Posible commit**: `feat: Crear enum de roles en la entidad`
 
 ## 3. Rol Admin con Privilegios
-- [ ] Asignar privilegios a un rol de administrador dentro de la aplicación.
+- [o] Asignar privilegios a un rol de administrador dentro de la aplicación.
 - [ ] **Posible commit**: `feat: Asignar privilegios al rol admin`
 
 ## 4. Decorador Request User
-- [ ] Crear un decorador para obtener el usuario desde la solicitud.
-- [ ] **Posible commit**: `feat: Crear decorador para obtener el usuario en la solicitud`
+- [✔] Crear un decorador para obtener el usuario desde la solicitud.<!-- payload -->
+- [ ] **Posible commit**: `(comomn): Crear decorador para obtener el usuario en la solicitud`
 
 ## 5. Breed Solo Rol Admin
 - [ ] Asegurar que la funcionalidad de Breed solo esté disponible para el rol de administrador.
