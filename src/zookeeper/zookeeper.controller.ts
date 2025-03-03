@@ -7,7 +7,7 @@ import { Role } from 'src/common/enum/role.enum';
 import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
 import { RequestWithUser } from 'src/common/interfaces/requestWithUsers';
 
-@Auth(Role.User)
+@Auth(Role.Zoo)
 @Controller('zoo')
 export class ZookeeperController {
   constructor(private readonly zookeeperService: ZookeeperService) {}
@@ -28,8 +28,9 @@ export class ZookeeperController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: number, @Body() updateZookeeperDto: UpdateZookeeperDto) {
-    return this.zookeeperService.update(id, updateZookeeperDto);
+  update(@Param('id') id: number, @Body() updateZookeeperDto: UpdateZookeeperDto,
+    @ActiveUser() user: RequestWithUser ) {
+    return this.zookeeperService.update(id, updateZookeeperDto,user);
   }
 
   @Delete(':id')

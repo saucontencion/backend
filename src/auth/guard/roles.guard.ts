@@ -23,7 +23,8 @@ export class RolesGuard implements CanActivate {
     if(user.role === Role.Admin) {
       return true;
     }
-
+    if(user.role === Role.Zoo) { return true}
+      
     return role === user.role;
   }
 }

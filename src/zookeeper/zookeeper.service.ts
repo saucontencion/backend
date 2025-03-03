@@ -4,6 +4,8 @@ import { UpdateZookeeperDto } from './dto/update-zookeeper.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Zookeeper } from './entities/zookeeper.entity';
 import { Repository } from 'typeorm';
+import { RequestWithUser } from '../common/interfaces/requestWithUsers';
+import { Role } from '../common/enum/role.enum';
 
 @Injectable()
 export class ZookeeperService {
@@ -13,8 +15,8 @@ export class ZookeeperService {
     private readonly zooRepository: Repository<Zookeeper> 
   ) {}
 
-  async create(createZookeeperDto: CreateZookeeperDto, user) {
-    const newZoo = this.zooRepository.create({...createZookeeperDto,userEmail:user.email});
+  async create(createZookeeperDto: CreateZookeeperDto, user:RequestWithUser) {
+    const newZoo = this.zooRepository.create({...createZookeeperDto,userEmail: user.email });
     return await this.zooRepository.save(newZoo)
   }
 
@@ -29,8 +31,17 @@ export class ZookeeperService {
     return finded;
   }
 
-  async update(id: number, updateZookeeperDto: UpdateZookeeperDto) {
-    return `This action updates a #${id} zookeeper`;
+  async update(id: number, updateZookeeperDto: UpdateZookeeperDto, user: RequestWithUser) {
+    let updated;
+    if( user.role == Role.Admin) {
+      updated = await this.zooRepository.update(id,updateZookeeperDto)
+    }
+    const idUser = await this.zooRepository.findOne({where:{
+      userEmail: user.email}, select: ['id']})
+    if (id == idUser.id) {
+      await this.zooRepository.update(id,updateZookeeperDto)
+    }
+    return `This action updates a #${id} zookeeper, y algo fallo quizas?`;
   }
 
   async remove(id: number) {

@@ -4,6 +4,8 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import * as bcryptjs from "bcryptjs"
 import { JwtService } from '@nestjs/jwt';
+import { RequestWithUser } from 'src/common/interfaces/requestWithUsers';
+import { Role } from 'src/common/enum/role.enum';
 
 @Injectable()
 export class AuthService {
@@ -34,5 +36,12 @@ export class AuthService {
         }
         return await this.userservice.create({...register, password: await bcryptjs.hash(password,10)})
         
+    }
+    async zooup (user:RequestWithUser) {
+        const {id} = await this.userservice.findbyEmail(user.email)
+        await this.userservice.update(id,{role: Role.Zoo}) 
+        const payload = {email: user.email, role: Role.Zoo};
+        const jwt = await this.jwtService.signAsync(payload)
+        return  {...user, jwt}
     }
 }

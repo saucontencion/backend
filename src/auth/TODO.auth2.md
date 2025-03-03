@@ -20,11 +20,12 @@
 ## 4. Decorador Request User
 - [✔] Crear un decorador para obtener el usuario desde la solicitud.<!-- payload -->
 - [ ] **Posible commit**: `(comomn): Crear decorador para obtener el usuario en la solicitud`
-
+<!--  PARA INGRESAR A ZOO, TENDRE QUE SER USUARIO, Y COMO ZOO, PUEDO CONSULAR POR LOS GATOS PERO, SOLO ME DEVOLCERA LOS GATOS ASOCIADOS AL ZOO, TENGO QUE MODIFICAR EL FINDALL DE CATS, PARA QUE ESTE RELACIONADO CON ALGUN ZOO O USAR LA RELACION ONETOMANY -->
 ## 5. Breed Solo Rol Admin
 - [ ] Asegurar que la funcionalidad de Breed solo esté disponible para el rol de administrador.
 - [ ] **Posible commit**: `feat: Restringir acceso a Breed solo para rol admin`
-
+<!-- el user tendra que acceder a auth/profile y sera ascendido a zoo, y desde hay podra ingresar a cats 
+el auto debio trabajar con un array de roles y comprobar con el some, aver si se encontraba en el array-->
 ## 6. Cat Relacionado con User
 - [ ] Establecer una relación entre el modelo de Cat y el modelo de User.
 - [ ] **Posible commit**: `feat: Establecer relación entre Cat y User`

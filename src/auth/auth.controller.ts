@@ -26,7 +26,6 @@ export class AuthController {
     @Get("profile")
     @Auth(Role.User)
     profile(@ActiveUser() user: RequestWithUser ){
-
-        return user
+        return this.authService.zooup(user)
     }
 }
