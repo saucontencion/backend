@@ -22,6 +22,12 @@ export class UsersService {
     const finded = await this.userRepository.findOneBy({email})
     return finded
   }
+  async findOneEmailWithPasword(email:string): Promise<User> {
+    return await this.userRepository.findOne({
+      where: {email},
+      select:[ 'id', 'name', 'email', 'password', 'role']
+     })
+  }
 
   findAll() {
     return `This action returns all users`;

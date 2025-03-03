@@ -3,8 +3,9 @@
 ## 1. Ocultar Contraseña
 - [o] Implementar la funcionalidad para ocultar la contraseña en la interfaz de usuario.
     - [✔] agrega select: false en la entidad
-    - [o] rehacer el service donde use el password, con consulta personalizada con findone
-- [ ] **Posible commit**: `feat: Implementar ocultación de contraseña en el front-end`
+    - [✔] rehacer el service donde use el password, con consulta personalizada con findone
+    - [✔] modificar consumidores del servicio
+- [ ] **Posible commit**: `(User):ocultación de contraseña al front-end + consulta personalizada + consumidores del servicio`
 
 ## 2. Enum Roles en Entidad
 - [ ] Crear un enum para definir los roles dentro de la entidad.
