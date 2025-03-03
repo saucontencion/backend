@@ -1,6 +1,6 @@
-import { Zookeeper } from 'src/zookeeper/entities/zookeeper.entity';
+import { BreedType } from '../../common/enum/breedType.enum';
+import { Zookeeper } from '../../zookeeper/entities/zookeeper.entity';
 import { Entity, PrimaryGeneratedColumn, Column, DeleteDateColumn, ManyToOne } from 'typeorm';
-import { BreedType } from 'src/common/enum/breedType.enum';
 
 @Entity()
 export class Cat {
@@ -19,7 +19,7 @@ export class Cat {
     
     @Column('json',{nullable: true})
     nicknameForEnv: any;
-   
+   /*     @Column({ type:'enum',enum: BreedType , nullable: true })  sqlite no soporta enum */
     @Column({ type: 'varchar', nullable: true }) // Usa 'varchar' en la base de datos
     breedType: BreedType; // Usa el enum de TypeScript
 

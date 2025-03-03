@@ -4,7 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 
 import { CreateCatDto } from './dto/create-cat.dto';
 import { UpdateCatDto } from './dto/update-cat.dto';
-import { BreedType, Cat } from './entities/cat.entity';
+import { Cat } from './entities/cat.entity';
 import { ZookeeperService } from 'src/zookeeper/zookeeper.service';
 import { Zookeeper } from 'src/zookeeper/entities/zookeeper.entity';
 

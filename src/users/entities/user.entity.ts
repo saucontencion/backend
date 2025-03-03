@@ -16,9 +16,11 @@ export class User {
    
     @Column({ nullable: false, select:false })
     password: string;
-  
-    @Column({ type:'enum' ,default: Role.User , enum: Role})
-    role: Role;
+  /*     @Column({ type:'enum' ,default: Role.User , enum: Role})
+    role: Role; enum no es soportado en sqlite
+ */
+    @Column({ default: 'user' })
+    role: string;
 
     @DeleteDateColumn({nullable:true})
     deletedAt?: Date;

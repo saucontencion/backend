@@ -5,5 +5,5 @@ export enum BreedType {
     MaineCoon = 'MaineCoon',
     Bengal = 'Bengal',
     Sphynx = 'Sphynx',
-    quiterril = 'quiterril'
-}
+    quiterril = 'quiterril',
+};

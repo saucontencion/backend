@@ -4,7 +4,7 @@ import {RequestWithUser} from '../common/interfaces/requestWithUsers'
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { Auth } from './decorators/auth.decorators';
-import { Role } from 'src/common/enum/role.enum';
+import { Role } from '../common/enum/role.enum';
 
 @Controller('auth')
 export class AuthController {
