@@ -2,14 +2,19 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { ZookeeperService } from './zookeeper.service';
 import { CreateZookeeperDto } from './dto/create-zookeeper.dto';
 import { UpdateZookeeperDto } from './dto/update-zookeeper.dto';
+import { Auth } from 'src/auth/decorators/auth.decorators';
+import { Role } from 'src/common/enum/role.enum';
+import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
+import { RequestWithUser } from 'src/common/interfaces/requestWithUsers';
 
+@Auth(Role.User)
 @Controller('zoo')
 export class ZookeeperController {
   constructor(private readonly zookeeperService: ZookeeperService) {}
 
   @Post()
-  create(@Body() createZookeeperDto: CreateZookeeperDto) {
-    return this.zookeeperService.create(createZookeeperDto);
+  create(@Body() createZookeeperDto: CreateZookeeperDto,@ActiveUser() user: RequestWithUser) {
+    return this.zookeeperService.create(createZookeeperDto,user);
   }
 
   @Get()

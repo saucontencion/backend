@@ -1,5 +1,6 @@
 import { Cat } from "src/cats/entities/cat.entity";
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { User } from "src/users/entities/user.entity";
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class Zookeeper {
@@ -11,4 +12,12 @@ export class Zookeeper {
 
     @OneToMany(() => Cat, (cat) => cat.zookeeper)
     catsAssigned: Cat[]
+
+    @ManyToOne(() => User)
+    @JoinColumn({ name: 'userEmail', referencedColumnName: 'email',  })
+    user: User;
+  
+    @Column()
+    userEmail: string;
+  
 }

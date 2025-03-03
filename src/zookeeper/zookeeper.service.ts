@@ -13,8 +13,8 @@ export class ZookeeperService {
     private readonly zooRepository: Repository<Zookeeper> 
   ) {}
 
-  async create(createZookeeperDto: CreateZookeeperDto) {
-    const newZoo = this.zooRepository.create(createZookeeperDto);
+  async create(createZookeeperDto: CreateZookeeperDto, user) {
+    const newZoo = this.zooRepository.create({...createZookeeperDto,userEmail:user.email});
     return await this.zooRepository.save(newZoo)
   }
 
