@@ -3,10 +3,8 @@ import { LoginDto } from './dto/login.dto';
 import {RequestWithUser} from '../common/interfaces/requestWithUsers'
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
-import { AuthGuard } from './guard/auth/auth.guard';
-import { Roles } from './decorators/roles.decorators';
+import { Auth } from './decorators/auth.decorators';
 import { Role } from 'src/common/enum/role.enum';
-import { RolesGuard } from './guard/roles.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -25,8 +23,7 @@ export class AuthController {
 
 
     @Get("profile")
-    @Roles(Role.User)
-    @UseGuards(AuthGuard, RolesGuard)
+    @Auth(Role.Admin)
     profile(@Request() req: RequestWithUser ){
 
         return req.user

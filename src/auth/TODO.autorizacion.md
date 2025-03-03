@@ -48,8 +48,8 @@
 ---
 
 ### ✅ Unir varios decoradores (⏳ ~10 min)
-- [ ] Crear un decorador compuesto que combine `@Roles()` y `@UseGuards(RolesGuard)`.
-- [ ] Aplicar este decorador en los controladores protegidos.
+- [✔] Crear un decorador compuesto que combine `@Roles()` y `@UseGuards(RolesGuard)`.
+- [✔] Aplicar este decorador en los controladores protegidos.
 
 💾 **Commit sugerido:** `refactor(decorators): combinar Roles y Guards en un solo decorador`
 
