@@ -6,20 +6,22 @@ import { Auth } from '../auth/decorators/auth.decorators';
 import { Role } from '../common/enum/role.enum';
 import { ActiveUser } from '../common/decorator/activeUser.decorator';
 import { RequestWithUser } from '../common/interfaces/requestWithUsers';
-import { ApiTags, ApiUnauthorizedResponse } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags, ApiUnauthorizedResponse } from '@nestjs/swagger';
 
 @ApiUnauthorizedResponse({description: 'Unauthorized Bearer Auth',})
 @ApiTags('Cats')
+@ApiBearerAuth()
 @Auth(Role.Zoo)
 @Controller('cats')
 export class CatsController {
   constructor(private readonly catsService: CatsService) {}
-
+  
   @Post()
   create(@Body() createCatDto: CreateCatDto) {
     return this.catsService.create(createCatDto);
   }
-
+  
+  @ApiOperation({ summary: 'Obtener perfil (Requiere rol: user)' }) 
   @Get()
   findAll(@ActiveUser() user: RequestWithUser) {
     return this.catsService.findAll(user);
