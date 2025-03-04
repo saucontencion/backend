@@ -6,8 +6,12 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ZookeeperModule } from './zookeeper/zookeeper.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
 @Module({
-  imports: [
+  imports: [  
+    ConfigModule.forRoot({
+    isGlobal: true,
+  } ),
     TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'database.sqlite',

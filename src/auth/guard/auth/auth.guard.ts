@@ -1,7 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
-import { jwtConstants } from 'src/auth/constants/jwt.constants';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -18,7 +17,7 @@ export class AuthGuard implements CanActivate {
     }
     try {
       const playload = await this.jwtservice.verifyAsync(token,{
-        secret: jwtConstants.secret,
+        secret: process.env.JWT_CONSTANTS,
       })
       request.user = playload;
     } catch (error) {
