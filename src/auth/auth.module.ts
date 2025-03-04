@@ -10,7 +10,7 @@ import { jwtConstants } from './constants/jwt.constants';
     JwtModule.register({
       global: true,
       secret: jwtConstants.secret,
-      signOptions: { expiresIn: '3m' },
+      signOptions: { expiresIn: '1d' },
     }),
   ],
   controllers: [AuthController],

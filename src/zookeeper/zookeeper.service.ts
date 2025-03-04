@@ -21,8 +21,8 @@ export class ZookeeperService {
   }
 
   async findAll() {
-    return await this.zooRepository.find();
-  }
+      return await this.zooRepository.find();
+      }
 
   async findOne(esunobject_novalidado: object) {
     console.log({ esunobject_novalidado }); // Verifica el valor de name antes de la consulta

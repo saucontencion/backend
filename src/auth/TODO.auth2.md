@@ -29,12 +29,15 @@ el auto debio trabajar con un array de roles y comprobar con el some, aver si se
 ## 6. Cat Relacionado con User
 - [ ] Establecer una relación entre el modelo de Cat y el modelo de User.
 - [ ] **Posible commit**: `feat: Establecer relación entre Cat y User`
-
-## 7. findAll Cat
-- [ ] Implementar la funcionalidad para obtener todos los registros de Cat.
+<!--  hacer la busqueda solo para los relaciondos con user -->
+## 7. findAll Cat x zoo asociado 
+- [✔] Implementar la funcionalidad para obtener todos los registros de Cat.
+- [✔] obtener Cats asociados a un zoo
+    -[✔] Obtener zoo
+    
 - [ ] **Posible commit**: `feat: Implementar findAll para obtener todos los registros de Cat`
 
-## 8. findOne Cat
+## 8. findOne Cat 
 - [ ] Implementar la funcionalidad para obtener un solo registro de Cat por ID.
 - [ ] **Posible commit**: `feat: Implementar findOne para obtener un registro de Cat por ID`
 

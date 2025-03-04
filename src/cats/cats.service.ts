@@ -6,7 +6,8 @@ import { CreateCatDto } from './dto/create-cat.dto';
 import { UpdateCatDto } from './dto/update-cat.dto';
 import { Cat } from './entities/cat.entity';
 import { ZookeeperService } from 'src/zookeeper/zookeeper.service';
-import { Zookeeper } from 'src/zookeeper/entities/zookeeper.entity';
+import { RequestWithUser } from 'src/common/interfaces/requestWithUsers';
+import { Role } from 'src/common/enum/role.enum';
 
 @Injectable()
 export class CatsService {
@@ -17,10 +18,17 @@ export class CatsService {
     private readonly zookeeperService: ZookeeperService // es mas acertado llamar a un repository y al service en el controller
   ) {}
   
-  async findAll(): Promise<{ zoo: Zookeeper[], cats: Cat[] }> {
-    const zoo = await this.zookeeperService.findAll(); // Obtener todos los zoológicos
-    const cats = await this.catsRepository.find(); // Obtener todos los gatos
-    return { zoo, cats }; // Devolver ambos datos en un solo objeto
+  async findAll(user: RequestWithUser): Promise<Cat|Cat[]> {
+    if (user.role== Role.Admin) {
+      const cats = await this.catsRepository.find(); // Obtener todos los gatos
+      return cats
+    }
+    if (user.role==Role.User) {
+      throw new BadRequestException('nececitas ser zoo para ver todos los cats')
+    }
+    const zookeeper = await this.zookeeperService.findOne( {userEmail:user.email})
+    const cats = await this.catsRepository.find({where:{zookeeper}, select:["id","name","age", "isadopted", "favoriteToys","nicknameForEnv","breedType"]}) 
+  return cats
   }
   
   async create(createCatDto: CreateCatDto): Promise<Cat> {
