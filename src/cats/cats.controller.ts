@@ -6,7 +6,10 @@ import { Auth } from '../auth/decorators/auth.decorators';
 import { Role } from '../common/enum/role.enum';
 import { ActiveUser } from '../common/decorator/activeUser.decorator';
 import { RequestWithUser } from '../common/interfaces/requestWithUsers';
+import { ApiTags, ApiUnauthorizedResponse } from '@nestjs/swagger';
 
+@ApiUnauthorizedResponse({description: 'Unauthorized Bearer Auth',})
+@ApiTags('Cats')
 @Auth(Role.Zoo)
 @Controller('cats')
 export class CatsController {

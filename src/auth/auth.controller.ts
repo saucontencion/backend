@@ -6,7 +6,9 @@ import { RegisterDto } from './dto/register.dto';
 import { Auth } from './decorators/auth.decorators';
 import { Role } from '../common/enum/role.enum';
 import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiBearerAuth()
 @Controller('auth')
 export class AuthController {
 

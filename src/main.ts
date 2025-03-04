@@ -4,6 +4,7 @@ import { ValidationPipe } from '@nestjs/common';
 
 import { CatsService } from './cats/cats.service';
 import { CreateCatDto } from './cats/dto/create-cat.dto';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -18,6 +19,15 @@ async function bootstrap() {
   );
   app.enableCors()
 
+  const config = new DocumentBuilder()
+  .setTitle("Cats example")
+  .setDescription("The cats API description")
+  .setVersion("1.0")
+  .addBearerAuth()
+  .build();
+
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup("docs", app, document);
 
   /*   //para probar por separado
   const app = await NestFactory.createApplicationContext(AppModule); // Creación del contexto
