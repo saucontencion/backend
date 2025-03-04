@@ -16,9 +16,7 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException("token no venia papu")
     }
     try {
-      const playload = await this.jwtservice.verifyAsync(token,{
-        secret: process.env.JWT_CONSTANTS,
-      })
+      const playload = await this.jwtservice.verifyAsync(token)
       request.user = playload;
     } catch (error) {
       console.log(error)
