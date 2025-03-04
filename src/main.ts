@@ -16,6 +16,7 @@ async function bootstrap() {
       transform: true,
     })
   );
+  app.enableCors()
 
 
   /*   //para probar por separado
