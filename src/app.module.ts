@@ -17,6 +17,15 @@ import { ConfigModule } from '@nestjs/config';
       database: 'database.sqlite',
       entities: [__dirname + '/**/*.entity{.ts,.js}'], // igual pude colocar  autoLoadEntities: true
       synchronize: true,
+/*       ssl: process.env.DATABAASE_SSL === "true", //ssl no es valido para sqlite */   
+      extra: {
+        ssl:
+          process.env.POSTGRES_SSL === "true"
+            ? {
+                rejectUnauthorized: false,
+              }
+            : null,
+      }
     }),
     CatsModule,
     ZookeeperModule,
