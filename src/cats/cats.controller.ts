@@ -23,13 +23,13 @@ export class CatsController {
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: string) {
-    return this.catsService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: string, @ActiveUser() user: RequestWithUser) {
+    return this.catsService.findOne(+id,user);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCatDto: UpdateCatDto) {
-    return this.catsService.update(+id, updateCatDto);
+  update(@Param('id') id: string, @Body() updateCatDto: UpdateCatDto, @ActiveUser() user: RequestWithUser) {
+    return this.catsService.update(+id, updateCatDto, user);
   }
 
   @Delete(':id')

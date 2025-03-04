@@ -39,6 +39,7 @@ el auto debio trabajar con un array de roles y comprobar con el some, aver si se
 
 ## 8. findOne Cat 
 - [ ] Implementar la funcionalidad para obtener un solo registro de Cat por ID.
+    -[✔] S SOLID principio de responsabilidad unica, private ValidateOwnership
 - [ ] **Posible commit**: `feat: Implementar findOne para obtener un registro de Cat por ID`
 
 ## 9. Update Cat

@@ -1,4 +1,4 @@
-import { IsBoolean, IsInt, IsOptional, IsString, IsEnum, IsArray, IsObject, isString } from 'class-validator';
+import { IsBoolean, IsInt, IsOptional, IsString, IsEnum, IsArray, IsObject, isString, IsIn } from 'class-validator';
 import { BreedType } from 'src/common/enum/breedType.enum';
 
 // no estan funcionando, in opcional el ?, debe ser algo de la whithe list
@@ -30,7 +30,7 @@ export class CreateCatDto {
     @IsEnum(BreedType)
     breedType?: BreedType;
 
-    @IsString()
-    zookeeper: string;
+    @IsInt()
+    zookeeper: number;
 
 }
