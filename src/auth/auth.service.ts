@@ -25,8 +25,8 @@ export class AuthService {
             throw new UnauthorizedException("invalid password")
         }
         const payload = {email: user.email,role:user.role};
-        const jwt = await this.jwtService.signAsync(payload)
-        return  {...user, jwt}
+        const token = await this.jwtService.signAsync(payload)
+        return  {...user, token}
     }
     async register( register :RegisterDto){
         const {name,password,email} = register;
@@ -41,7 +41,7 @@ export class AuthService {
         const {id} = await this.userservice.findbyEmail(user.email)
         await this.userservice.update(id,{role: Role.Zoo}) 
         const payload = {email: user.email, role: Role.Zoo};
-        const jwt = await this.jwtService.signAsync(payload)
-        return  {...user, jwt}
+        const token = await this.jwtService.signAsync(payload)
+        return  {...user, token}
     }
 }

@@ -8,7 +8,7 @@ import { Role } from '../common/enum/role.enum';
 import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
 import { ApiBearerAuth } from '@nestjs/swagger';
 
-@ApiBearerAuth()
+
 @Controller('auth')
 export class AuthController {
 
@@ -24,7 +24,7 @@ export class AuthController {
         return this.authService.register(registerDto)
     }
 
-
+    @ApiBearerAuth()
     @Get("profile")
     @Auth(Role.User)
     profile(@ActiveUser() user: RequestWithUser ){

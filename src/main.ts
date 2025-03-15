@@ -40,6 +40,6 @@ async function bootstrap() {
   await app.close(); // Cerrar la aplicación después de la ejecución
   */
 
-  await app.listen(parseInt(process.env.PORT) || 3000);
+  await app.listen(parseInt(process.env.PORT) || 8001);
 }
 bootstrap();
