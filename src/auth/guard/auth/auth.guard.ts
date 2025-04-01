@@ -20,7 +20,7 @@ export class AuthGuard implements CanActivate {
       request.user = playload;
     } catch (error) {
       console.log(error)
-      throw new UnauthorizedException("playload no coincide papu")
+      throw new UnauthorizedException("virifyAsync no coincide papu")
     }
     return true;
   }
