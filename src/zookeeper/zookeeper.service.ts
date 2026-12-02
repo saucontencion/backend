@@ -25,16 +25,13 @@ export class ZookeeperService {
       }
 
   async findOne(esunobject_novalidado: object) {
-    console.log({ esunobject_novalidado }); // Verifica el valor de name antes de la consulta
     let finded = await this.zooRepository.findOneBy(esunobject_novalidado);
-    console.log(finded); // Verifica el resultado de la consulta
     return finded;
   }
 
   async update(id: number, updateZookeeperDto: UpdateZookeeperDto, user: RequestWithUser) {
-    let updated;
     if( user.role == Role.Admin) {
-      updated = await this.zooRepository.update(id,updateZookeeperDto)
+      await this.zooRepository.update(id,updateZookeeperDto)
     }
     const idUser = await this.zooRepository.findOne({where:{
       userEmail: user.email}, select: ['id']})

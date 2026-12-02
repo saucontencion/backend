@@ -1,8 +1,0 @@
-services:
-  db:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: sqlite_db
-    volumes:
-      - ./database.sqlite:/data/database.sqlite

@@ -19,7 +19,6 @@ export class AuthGuard implements CanActivate {
       const playload = await this.jwtservice.verifyAsync(token)
       request.user = playload;
     } catch (error) {
-      console.log(error)
       throw new UnauthorizedException("virifyAsync no coincide papu")
     }
     return true;

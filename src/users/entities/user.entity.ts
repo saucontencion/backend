@@ -1,6 +1,4 @@
-import { IsOptional } from "class-validator";
-import { Role } from "src/common/enum/role.enum";
-import { Entity, PrimaryColumn, Column, DeleteDateColumn, PrimaryGeneratedColumn } from "typeorm";
+import { Entity, Column, DeleteDateColumn, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class User {

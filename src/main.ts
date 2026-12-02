@@ -1,9 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
-
-import { CatsService } from './cats/cats.service';
-import { CreateCatDto } from './cats/dto/create-cat.dto';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
@@ -28,17 +25,6 @@ async function bootstrap() {
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup("docs", app, document);
-
-  /*   //para probar por separado
-  const app = await NestFactory.createApplicationContext(AppModule); // Creación del contexto
-  const catsService = app.get(CatsService); // Obtener el servicio inyectado por NestJS
-  
-  const createCatDto: CreateCatDto = { name: 'Nenos', age: 5 };
-  const createdCat = await catsService.create(createCatDto);
-  console.log('Gato creado:', createdCat);
-  
-  await app.close(); // Cerrar la aplicación después de la ejecución
-  */
 
   await app.listen(parseInt(process.env.PORT) || 8001);
 }
