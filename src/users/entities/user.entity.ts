@@ -12,8 +12,8 @@ export class User {
     @Column({ unique: true, nullable: false })
     email:string
    
-    @Column({ nullable: false, select:false })
-    password: string;
+    @Column({ nullable: true, select:false })
+    password: string | null;
   /*     @Column({ type:'enum' ,default: Role.User , enum: Role})
     role: Role; enum no es soportado en sqlite
  */

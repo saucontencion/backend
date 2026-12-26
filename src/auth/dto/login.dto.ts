@@ -8,6 +8,7 @@ export class LoginDto {
     @MinLength(6)
     password:string 
 
+    @Transform(({value}) => (typeof value === "string" ? value.trim().toLowerCase() : value))
     @IsEmail()
     email:string
 }

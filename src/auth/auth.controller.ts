@@ -1,12 +1,15 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { LoginDto } from './dto/login.dto';
 import {RequestWithUser} from '../common/interfaces/requestWithUsers'
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
+import { SyncUserDto } from './dto/sync-user.dto';
 import { Auth } from './decorators/auth.decorators';
 import { Role } from '../common/enum/role.enum';
 import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { AuthGuard } from './guard/auth/auth.guard';
+import { InternalGuard } from './guard/internal/internal.guard';
 
 
 @Controller('auth')
@@ -24,10 +27,23 @@ export class AuthController {
         return this.authService.register(registerDto)
     }
 
+    @Post('sync')
+    @UseGuards(InternalGuard)
+    sync(@Body() syncUserDto: SyncUserDto) {
+        return this.authService.syncUser(syncUserDto)
+    }
+
     @ApiBearerAuth()
     @Get("profile")
     @Auth(Role.User)
     profile(@ActiveUser() user: RequestWithUser ){
         return this.authService.zooup(user)
+    }
+
+    @ApiBearerAuth()
+    @Get("role")
+    @UseGuards(AuthGuard)
+    role(@ActiveUser() user: RequestWithUser) {
+        return this.authService.getRole(user.email)
     }
 }
