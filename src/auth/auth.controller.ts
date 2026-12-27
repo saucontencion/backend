@@ -4,6 +4,7 @@ import {RequestWithUser} from '../common/interfaces/requestWithUsers'
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { SyncUserDto } from './dto/sync-user.dto';
+import { SetPasswordDto } from './dto/set-password.dto';
 import { Auth } from './decorators/auth.decorators';
 import { Role } from '../common/enum/role.enum';
 import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
@@ -45,5 +46,12 @@ export class AuthController {
     @UseGuards(AuthGuard)
     role(@ActiveUser() user: RequestWithUser) {
         return this.authService.getRole(user.email)
+    }
+
+    @ApiBearerAuth()
+    @Post("set-password")
+    @Auth(Role.User)
+    setPassword(@ActiveUser() user: RequestWithUser, @Body() dto: SetPasswordDto) {
+        return this.authService.setPassword(user.email, dto.password)
     }
 }

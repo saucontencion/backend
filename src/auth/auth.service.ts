@@ -90,6 +90,17 @@ export class AuthService {
         };
     }
 
+    async setPassword(email: string, password: string) {
+        const normalizedEmail = this.normalizeEmail(email);
+        const user = await this.userservice.findbyEmail(normalizedEmail);
+        if (!user) {
+            throw new UnauthorizedException("Invalid email");
+        }
+        const hashedPassword = await bcryptjs.hash(password, 10);
+        await this.userservice.update(user.id, { password: hashedPassword });
+        return { ok: true };
+    }
+
     async zooup (user:RequestWithUser) {
         const {id} = await this.userservice.findbyEmail(user.email)
         await this.userservice.update(id,{role: Role.Zoo}) 
