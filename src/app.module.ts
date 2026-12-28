@@ -1,3 +1,6 @@
+// SOLO SQLite para negocio y credenciales de NestJS.
+// NO guardar aquí sesiones, cuentas OAuth ni tokens de Auth.js: eso vive en Neon (frontend).
+// Ver docs/BASES-DE-DATOS.md.
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';

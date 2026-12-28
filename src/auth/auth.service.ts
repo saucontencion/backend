@@ -111,6 +111,7 @@ export class AuthService {
         return { ok: true };
     }
 
+    // TODO(limpieza): demo sin uso, solo llamado desde GET /auth/profile; cambia el rol a zoo.
     async zooup (user:RequestWithUser) {
         const {id} = await this.userservice.findbyEmail(user.email)
         await this.userservice.update(id,{role: Role.Zoo}) 

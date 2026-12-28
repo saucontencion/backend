@@ -41,6 +41,7 @@ export class AuthController {
         return this.authService.clearPassword(clearPasswordDto.email)
     }
 
+    // TODO(limpieza): endpoint demo sin uso desde el frontend; además muta el rol a zoo.
     @ApiBearerAuth()
     @Get("profile")
     @Auth(Role.User)

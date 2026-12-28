@@ -29,10 +29,12 @@ export class UsersService {
      })
   }
 
+  // TODO(limpieza): stubs sin uso, solo referenciados por UsersController (/users CRUD).
   findAll() {
     return `This action returns all users`;
   }
 
+  // TODO(limpieza): stub sin uso.
   findOne(id: number) {
     return `This action returns a #${id} user`;
   }
@@ -41,6 +43,7 @@ export class UsersService {
     return await this.userRepository.update(id,updateUserDto) ;
   }
 
+  // TODO(limpieza): stub sin uso.
   remove(id: number) {
     return `This action removes a #${id} user`;
   }

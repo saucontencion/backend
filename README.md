@@ -1,3 +1,15 @@
+# Backend NestJS
+
+## Bases de datos (regla obligatoria)
+
+Este backend usa **SQLite (`database.sqlite`) solo para negocio y credenciales** (`user` con password/rol, `cat`, `zookeeper`).
+**Neon/PostgreSQL es exclusivo de NextAuth/Auth.js en el frontend** (`user`, `account`, `session`, `verificationToken`).
+
+No mezclar tablas ni asumir que una base replica a la otra. La identidad compartida es el email y se sincroniza con `/auth/sync`, `/auth/register`, `/auth/login`, `/auth/set-password` y `/auth/clear-password`.
+Ver [`docs/BASES-DE-DATOS.md`](docs/BASES-DE-DATOS.md).
+
+---
+
 # TODO
 [x] crear string de conexion **se supone que este esta en el app module con el patron repository se inyecta a traves se definen en el Typeorm en el for root y definir todo dentro de la clase @Module que la usara el main**
 [X] ejecutar el npm run start // para verificar que funcione sqlite 

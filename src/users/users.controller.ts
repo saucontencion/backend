@@ -1,3 +1,4 @@
+// TODO(limpieza): CRUD /users sin autenticación y sin uso desde el frontend; revisar/eliminar más adelante.
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';

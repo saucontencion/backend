@@ -3,6 +3,7 @@ import { Reflector } from '@nestjs/core';
 import { Role } from 'src/common/enum/role.enum';
 import { ROLES_KEY } from '../constants/roles_key';
 
+// TODO(limpieza): revisar junto con Role.Admin/Role.Zoo (ligados al demo cats/zoo).
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(
