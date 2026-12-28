@@ -90,6 +90,16 @@ export class AuthService {
         };
     }
 
+    async clearPassword(email: string) {
+        const normalizedEmail = this.normalizeEmail(email);
+        const user = await this.userservice.findbyEmail(normalizedEmail);
+        if (!user) {
+            return { ok: true };
+        }
+        await this.userservice.update(user.id, { password: null });
+        return { ok: true };
+    }
+
     async setPassword(email: string, password: string) {
         const normalizedEmail = this.normalizeEmail(email);
         const user = await this.userservice.findbyEmail(normalizedEmail);

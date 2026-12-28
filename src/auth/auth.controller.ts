@@ -5,6 +5,7 @@ import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { SyncUserDto } from './dto/sync-user.dto';
 import { SetPasswordDto } from './dto/set-password.dto';
+import { ClearPasswordDto } from './dto/clear-password.dto';
 import { Auth } from './decorators/auth.decorators';
 import { Role } from '../common/enum/role.enum';
 import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
@@ -32,6 +33,12 @@ export class AuthController {
     @UseGuards(InternalGuard)
     sync(@Body() syncUserDto: SyncUserDto) {
         return this.authService.syncUser(syncUserDto)
+    }
+
+    @Post('clear-password')
+    @UseGuards(InternalGuard)
+    clearPassword(@Body() clearPasswordDto: ClearPasswordDto) {
+        return this.authService.clearPassword(clearPasswordDto.email)
     }
 
     @ApiBearerAuth()
