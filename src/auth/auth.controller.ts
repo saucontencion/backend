@@ -8,6 +8,7 @@ import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { AuthGuard } from './guard/auth/auth.guard';
 import { InternalGuard } from './guard/internal/internal.guard';
+import { InternalScope } from './decorators/internal-scope.decorator';
 
 // La identidad (email, contraseña, sesión) vive en Next/Neon.
 // Nest solo recibe el sub opaco desde el BFF y resuelve el usuario de negocio.
@@ -16,6 +17,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('sync')
+  @InternalScope('auth:sync')
   @UseGuards(InternalGuard)
   sync(@Body() syncUserDto: SyncUserDto) {
     return this.authService.syncUser(syncUserDto);

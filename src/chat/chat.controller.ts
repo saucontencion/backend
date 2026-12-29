@@ -12,6 +12,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
 import { RequestWithUser } from 'src/common/interfaces/requestWithUsers';
 import { AuthGuard } from 'src/auth/guard/auth/auth.guard';
+import { ChatGateway } from './chat.gateway';
 import { ChatService } from './chat.service';
 import { AddContactDto } from './dto/add-contact.dto';
 import { SetConsentDto } from './dto/set-consent.dto';
@@ -21,7 +22,15 @@ import { SetConsentDto } from './dto/set-consent.dto';
 @UseGuards(AuthGuard)
 @Controller('chat')
 export class ChatController {
-  constructor(private readonly chatService: ChatService) {}
+  constructor(
+    private readonly chatService: ChatService,
+    private readonly chatGateway: ChatGateway,
+  ) {}
+
+  @Get('directory')
+  listDirectory(@ActiveUser() user: RequestWithUser) {
+    return this.chatService.listDirectory(user.userId);
+  }
 
   @Get('contacts')
   listContacts(@ActiveUser() user: RequestWithUser) {
@@ -37,19 +46,31 @@ export class ChatController {
   }
 
   @Patch('contacts/:contactId/block')
-  block(
+  async block(
     @ActiveUser() user: RequestWithUser,
     @Param('contactId', ParseIntPipe) contactId: number,
   ) {
-    return this.chatService.setBlocked(user.userId, contactId, true);
+    const result = await this.chatService.setBlocked(
+      user.userId,
+      contactId,
+      true,
+    );
+    await this.chatGateway.refreshPresence();
+    return result;
   }
 
   @Patch('contacts/:contactId/unblock')
-  unblock(
+  async unblock(
     @ActiveUser() user: RequestWithUser,
     @Param('contactId', ParseIntPipe) contactId: number,
   ) {
-    return this.chatService.setBlocked(user.userId, contactId, false);
+    const result = await this.chatService.setBlocked(
+      user.userId,
+      contactId,
+      false,
+    );
+    await this.chatGateway.refreshPresence();
+    return result;
   }
 
   @Get('consents')
@@ -58,10 +79,16 @@ export class ChatController {
   }
 
   @Post('consents')
-  setConsent(
+  async setConsent(
     @ActiveUser() user: RequestWithUser,
     @Body() dto: SetConsentDto,
   ) {
-    return this.chatService.setConsent(user.userId, dto.peerId, dto.granted);
+    const result = await this.chatService.setConsent(
+      user.userId,
+      dto.peerId,
+      dto.granted,
+    );
+    await this.chatGateway.refreshPresence();
+    return result;
   }
 }

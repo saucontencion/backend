@@ -11,6 +11,14 @@ const CHAT_SCOPE = 'chat';
 export class ChatService {
   constructor(private readonly prisma: PrismaService) {}
 
+  async listDirectory(userId: number) {
+    return this.prisma.user.findMany({
+      where: { id: { not: userId }, deletedAt: null },
+      select: { id: true, name: true, role: true },
+      orderBy: { name: 'asc' },
+    });
+  }
+
   async listContacts(userId: number) {
     return this.prisma.contact.findMany({
       where: { userId },

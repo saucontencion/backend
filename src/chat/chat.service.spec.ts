@@ -2,12 +2,28 @@ import { ChatService } from './chat.service';
 
 describe('ChatService autorización de pares', () => {
   const prisma = {
+    user: { findMany: jest.fn() },
     contact: { findMany: jest.fn(), findFirst: jest.fn() },
     consent: { findMany: jest.fn(), count: jest.fn() },
   } as any;
   const service = new ChatService(prisma);
 
   beforeEach(() => jest.clearAllMocks());
+
+  it('lista el directorio de usuarios activos excluyendo al propio usuario', async () => {
+    prisma.user.findMany.mockResolvedValue([
+      { id: 2, name: 'Dos', role: 'user' },
+    ]);
+
+    await expect(service.listDirectory(1)).resolves.toEqual([
+      { id: 2, name: 'Dos', role: 'user' },
+    ]);
+    expect(prisma.user.findMany).toHaveBeenCalledWith({
+      where: { id: { not: 1 }, deletedAt: null },
+      select: { id: true, name: true, role: true },
+      orderBy: { name: 'asc' },
+    });
+  });
 
   it('autoriza solo pares con consentimiento mutuo y sin bloqueo', async () => {
     prisma.contact.findMany.mockResolvedValue([

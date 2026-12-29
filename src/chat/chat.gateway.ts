@@ -211,7 +211,15 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     return Array.from(bySub.values());
   }
 
+  // Se llama desde ChatController cuando cambian consentimientos/bloqueos
+  // para que los sockets conectados reciban la presencia actualizada.
+  async refreshPresence() {
+    if (!this.server?.sockets?.sockets) return;
+    await this.broadcastOnlineUsers();
+  }
+
   private async broadcastOnlineUsers() {
+    if (!this.server?.sockets?.sockets) return;
     const sockets = Array.from(this.onlineUsers.keys());
     await Promise.all(
       sockets.map(async (socketId) => {

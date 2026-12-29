@@ -22,6 +22,7 @@ El contenido de inspiración se materializa como seeds/endpoints en `backend/`; 
 - Hacer una tarea por sesión/commit; no avanzar de etapa sin cerrar su gate.
 - Frontera de datos: NestJS es dueño exclusivo de su PostgreSQL de bienestar con Prisma como ORM. La identidad vive en Neon del frontend (NextAuth + Drizzle) y no se comparte con el backend. Nest identifica al usuario por `user_subject` desde el JWT corto emitido por el BFF.
 - Auth: registro/login/logout viven solo en NextAuth (frontend). Nest valida el JWT corto del BFF (`sub`, `iss`, `aud`, `exp`) y es dueño de perfiles, roles/memberships, consentimientos y onboarding; no emite tokens ni guarda contraseñas.
+- Llamadas internas BFF → Nest (`POST /auth/sync`): JWT asimétrico EdDSA de 30s firmado por el BFF, verificado con clave pública por `kid` (`INTERNAL_JWT_PUBLIC_KEYS`) y `@InternalScope`; ver `docs/JWT-INTERNO-BFF.md`.
 - Juegos (P9) e invitado: catálogo público; invitado sin persistencia; autenticado recalcula score en servidor; claim idempotente con `origin='guest_claim'`.
 - Realtime/chat (P11): señalización/presencia autenticadas con el mismo JWT; mensajes solo P2P no persistidos; sin broadcast global de conectados.
 - Antes de cerrar una etapa: `npm test` y `npm run build` desde `backend/`.
