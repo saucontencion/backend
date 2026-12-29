@@ -11,7 +11,7 @@ export class ZookeeperService {
 
   async create(createZookeeperDto: CreateZookeeperDto, user: RequestWithUser) {
     return this.prisma.zookeeper.create({
-      data: { ...createZookeeperDto, userEmail: user.email },
+      data: { ...createZookeeperDto, userId: user.userId },
     });
   }
 
@@ -19,7 +19,7 @@ export class ZookeeperService {
     return this.prisma.zookeeper.findMany();
   }
 
-  async findOne(where: { id?: number; userEmail?: string }) {
+  async findOne(where: { id?: number; userId?: number }) {
     return this.prisma.zookeeper.findFirst({ where });
   }
 
@@ -36,7 +36,7 @@ export class ZookeeperService {
     }
 
     const own = await this.prisma.zookeeper.findFirst({
-      where: { id, userEmail: user.email },
+      where: { id, userId: user.userId },
     });
     if (!own) {
       return `This action updates a #${id} zookeeper, y algo fallo quizas?`;

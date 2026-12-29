@@ -31,7 +31,7 @@ export class CatsService {
       );
     }
     return this.prisma.cat.findMany({
-      where: { deletedAt: null, zookeeper: { userEmail: user.email } },
+      where: { deletedAt: null, zookeeper: { userId: user.userId } },
       select: {
         id: true,
         name: true,
@@ -115,7 +115,7 @@ export class CatsService {
     cat: Prisma.CatGetPayload<{ include: { zookeeper: true } }>,
     user: RequestWithUser,
   ) {
-    if (user.role !== Role.Admin && cat.zookeeper.userEmail !== user.email) {
+    if (user.role !== Role.Admin && cat.zookeeper.userId !== user.userId) {
       throw new UnauthorizedException('este gatito no esta asignado a ti');
     }
   }

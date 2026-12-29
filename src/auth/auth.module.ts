@@ -5,6 +5,7 @@ import { UsersModule } from 'src/users/users.module';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { InternalGuard } from './guard/internal/internal.guard';
+import { AuthGuard } from './guard/auth/auth.guard';
 
 @Module({
   imports: [UsersModule ,
@@ -18,7 +19,7 @@ import { InternalGuard } from './guard/internal/internal.guard';
       inject: [ConfigService],
     })],
   controllers: [AuthController],
-  providers: [AuthService, InternalGuard],
-  exports:[JwtModule]
+  providers: [AuthService, InternalGuard, AuthGuard],
+  exports:[JwtModule, AuthGuard, UsersModule]
 })
 export class AuthModule {}

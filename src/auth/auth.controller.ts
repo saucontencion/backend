@@ -38,7 +38,7 @@ export class AuthController {
     @Post('clear-password')
     @UseGuards(InternalGuard)
     clearPassword(@Body() clearPasswordDto: ClearPasswordDto) {
-        return this.authService.clearPassword(clearPasswordDto.email)
+        return this.authService.clearPassword(clearPasswordDto.sub)
     }
 
     // TODO(limpieza): endpoint demo sin uso desde el frontend; además muta el rol a zoo.
@@ -53,13 +53,13 @@ export class AuthController {
     @Get("role")
     @UseGuards(AuthGuard)
     role(@ActiveUser() user: RequestWithUser) {
-        return this.authService.getRole(user.email)
+        return this.authService.getRole(user.sub)
     }
 
     @ApiBearerAuth()
     @Post("set-password")
     @Auth(Role.User)
     setPassword(@ActiveUser() user: RequestWithUser, @Body() dto: SetPasswordDto) {
-        return this.authService.setPassword(user.email, dto.password)
+        return this.authService.setPassword(user.sub, dto.password)
     }
 }

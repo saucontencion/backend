@@ -1,5 +1,7 @@
 import { Request } from "express";
 
 export interface RequestWithUser extends Request {
-    email: string; role: string 
+  sub: string;
+  userId: number;
+  role: string;
 }

@@ -28,24 +28,29 @@ export class AuthService {
         if (!user.password || !(await bcryptjs.compare(password, user.password))) {
             throw new UnauthorizedException("invalid password")
         }
-        const payload = {email: user.email,role:user.role};
+        if (!user.authSub) {
+            throw new UnauthorizedException("Usuario sin identidad vinculada")
+        }
+        const payload = {sub: user.authSub, role: user.role};
         const token = await this.jwtService.signAsync(payload)
         return {
             id: user.id,
             name: user.name,
             email: user.email,
             role: user.role,
+            sub: user.authSub,
             token,
         }
     }
     async register( register :RegisterDto){
-        const {name,password,email} = register;
+        const {name,password,email,sub} = register;
         const normalizedEmail = this.normalizeEmail(email);
         const user = await this.userservice.findbyEmail(normalizedEmail)
         if (user) {
             throw new BadRequestException("Ya existe una cuenta con este correo")
         }
         const created = await this.userservice.create({
+            authSub: sub,
             name: name.trim(),
             email: normalizedEmail,
             password: await bcryptjs.hash(password,10),
@@ -57,23 +62,22 @@ export class AuthService {
             role: created.role,
         }
     }
-    async getRole(email: string) {
-        const user = await this.userservice.findbyEmail(this.normalizeEmail(email));
+    async getRole(sub: string) {
+        const user = await this.userservice.findByAuthSub(sub);
         if (!user) {
-            throw new UnauthorizedException("Invalid email");
+            throw new UnauthorizedException("Invalid sub");
         }
-        return { email: user.email, role: user.role };
+        return { sub: user.authSub, role: user.role };
     }
 
-    async syncUser({ email, name }: SyncUserDto) {
-        const normalizedEmail = this.normalizeEmail(email);
+    async syncUser({ sub, name }: SyncUserDto) {
         const trimmedName = name?.trim();
-        let user = await this.userservice.findbyEmail(normalizedEmail);
+        let user = await this.userservice.findByAuthSub(sub);
 
         if (!user) {
             user = await this.userservice.create({
-                email: normalizedEmail,
-                name: trimmedName || normalizedEmail.split("@")[0],
+                authSub: sub,
+                name: trimmedName || "Usuario",
                 password: null,
                 role: Role.User,
             });
@@ -84,15 +88,14 @@ export class AuthService {
 
         return {
             id: user.id,
+            sub: user.authSub,
             name: user.name,
-            email: user.email,
             role: user.role,
         };
     }
 
-    async clearPassword(email: string) {
-        const normalizedEmail = this.normalizeEmail(email);
-        const user = await this.userservice.findbyEmail(normalizedEmail);
+    async clearPassword(sub: string) {
+        const user = await this.userservice.findByAuthSub(sub);
         if (!user) {
             return { ok: true };
         }
@@ -100,11 +103,10 @@ export class AuthService {
         return { ok: true };
     }
 
-    async setPassword(email: string, password: string) {
-        const normalizedEmail = this.normalizeEmail(email);
-        const user = await this.userservice.findbyEmail(normalizedEmail);
+    async setPassword(sub: string, password: string) {
+        const user = await this.userservice.findByAuthSub(sub);
         if (!user) {
-            throw new UnauthorizedException("Invalid email");
+            throw new UnauthorizedException("Invalid sub");
         }
         const hashedPassword = await bcryptjs.hash(password, 10);
         await this.userservice.update(user.id, { password: hashedPassword });
@@ -113,9 +115,8 @@ export class AuthService {
 
     // TODO(limpieza): demo sin uso, solo llamado desde GET /auth/profile; cambia el rol a zoo.
     async zooup (user:RequestWithUser) {
-        const {id} = await this.userservice.findbyEmail(user.email)
-        await this.userservice.update(id,{role: Role.Zoo}) 
-        const payload = {email: user.email, role: Role.Zoo};
+        await this.userservice.update(user.userId,{role: Role.Zoo}) 
+        const payload = {sub: user.sub, role: Role.Zoo};
         const token = await this.jwtService.signAsync(payload)
         return  {...user, token}
     }

@@ -11,11 +11,18 @@ export class UsersService {
   async create(createUserDto: CreateUserDto): Promise<User> {
     return this.prisma.user.create({
       data: {
-        email: createUserDto.email,
-        name: createUserDto.name || createUserDto.email,
+        authSub: createUserDto.authSub!,
+        email: createUserDto.email ?? null,
+        name: createUserDto.name || createUserDto.email || createUserDto.authSub!,
         password: createUserDto.password ?? null,
         role: createUserDto.role ?? 'user',
       },
+    });
+  }
+
+  async findByAuthSub(authSub: string): Promise<User | null> {
+    return this.prisma.user.findFirst({
+      where: { authSub, deletedAt: null },
     });
   }
 
@@ -46,6 +53,9 @@ export class UsersService {
       where: { id },
       data: {
         ...(updateUserDto.name !== undefined && { name: updateUserDto.name }),
+        ...(updateUserDto.authSub !== undefined && {
+          authSub: updateUserDto.authSub,
+        }),
         ...(updateUserDto.email !== undefined && {
           email: updateUserDto.email,
         }),
