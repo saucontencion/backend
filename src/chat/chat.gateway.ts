@@ -128,6 +128,28 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       .emit('answerCall', { ...payload, participants });
   }
 
+  @SubscribeMessage('hangup')
+  onHangup(
+    @ConnectedSocket() socket: Socket,
+    @MessageBody() payload: { participants?: Participants } | Participants,
+  ) {
+    if (!this.isAuthenticated(socket)) return;
+    const participants =
+      (payload as { participants?: Participants })?.participants ??
+      (payload as Participants);
+    if (!participants) return;
+
+    const isCaller = participants.caller === socket.id;
+    const isReceiver = participants.reciver === socket.id;
+    if (!isCaller && !isReceiver) return;
+
+    const targetId = isCaller ? participants.reciver : participants.caller;
+    const target = this.getAuthenticatedSocket(targetId);
+    if (!target || target.id === socket.id) return;
+
+    this.server.to(target.id).emit('hangup', { participants });
+  }
+
   @SubscribeMessage('webrtcSignal')
   onWebrtcSignal(
     @ConnectedSocket() socket: Socket,
