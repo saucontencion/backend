@@ -16,7 +16,6 @@ model User {
   authSub    String    @unique // id opaco de identidad (Neon/NextAuth); único dato que cruza desde el BFF
   name       String    @db.VarChar(500)
   email      String?   @unique // solo contacto/negocio; nunca viaja en tokens
-  password   String?
   role       String    @default("user") @db.VarChar(20)
   deletedAt  DateTime?
   zookeepers Zookeeper[]

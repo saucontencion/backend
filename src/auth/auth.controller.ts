@@ -1,11 +1,7 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
-import { LoginDto } from './dto/login.dto';
-import {RequestWithUser} from '../common/interfaces/requestWithUsers'
+import { RequestWithUser } from '../common/interfaces/requestWithUsers';
 import { AuthService } from './auth.service';
-import { RegisterDto } from './dto/register.dto';
 import { SyncUserDto } from './dto/sync-user.dto';
-import { SetPasswordDto } from './dto/set-password.dto';
-import { ClearPasswordDto } from './dto/clear-password.dto';
 import { Auth } from './decorators/auth.decorators';
 import { Role } from '../common/enum/role.enum';
 import { ActiveUser } from 'src/common/decorator/activeUser.decorator';
@@ -13,53 +9,30 @@ import { ApiBearerAuth } from '@nestjs/swagger';
 import { AuthGuard } from './guard/auth/auth.guard';
 import { InternalGuard } from './guard/internal/internal.guard';
 
-
+// La identidad (email, contraseña, sesión) vive en Next/Neon.
+// Nest solo recibe el sub opaco desde el BFF y resuelve el usuario de negocio.
 @Controller('auth')
 export class AuthController {
+  constructor(private readonly authService: AuthService) {}
 
-    constructor( private readonly authService : AuthService){}
+  @Post('sync')
+  @UseGuards(InternalGuard)
+  sync(@Body() syncUserDto: SyncUserDto) {
+    return this.authService.syncUser(syncUserDto);
+  }
 
-    @Post('login')
-    login(@Body() loginDto:LoginDto){
-        return this.authService.login(loginDto)
-    }
+  // TODO(limpieza): endpoint demo sin uso desde el frontend; además muta el rol a zoo.
+  @ApiBearerAuth()
+  @Get('profile')
+  @Auth(Role.User)
+  profile(@ActiveUser() user: RequestWithUser) {
+    return this.authService.zooup(user);
+  }
 
-    @Post('register')
-    register(@Body() registerDto: RegisterDto){
-        return this.authService.register(registerDto)
-    }
-
-    @Post('sync')
-    @UseGuards(InternalGuard)
-    sync(@Body() syncUserDto: SyncUserDto) {
-        return this.authService.syncUser(syncUserDto)
-    }
-
-    @Post('clear-password')
-    @UseGuards(InternalGuard)
-    clearPassword(@Body() clearPasswordDto: ClearPasswordDto) {
-        return this.authService.clearPassword(clearPasswordDto.sub)
-    }
-
-    // TODO(limpieza): endpoint demo sin uso desde el frontend; además muta el rol a zoo.
-    @ApiBearerAuth()
-    @Get("profile")
-    @Auth(Role.User)
-    profile(@ActiveUser() user: RequestWithUser ){
-        return this.authService.zooup(user)
-    }
-
-    @ApiBearerAuth()
-    @Get("role")
-    @UseGuards(AuthGuard)
-    role(@ActiveUser() user: RequestWithUser) {
-        return this.authService.getRole(user.sub)
-    }
-
-    @ApiBearerAuth()
-    @Post("set-password")
-    @Auth(Role.User)
-    setPassword(@ActiveUser() user: RequestWithUser, @Body() dto: SetPasswordDto) {
-        return this.authService.setPassword(user.sub, dto.password)
-    }
+  @ApiBearerAuth()
+  @Get('role')
+  @UseGuards(AuthGuard)
+  role(@ActiveUser() user: RequestWithUser) {
+    return this.authService.getRole(user.sub);
+  }
 }

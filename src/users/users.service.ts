@@ -14,7 +14,6 @@ export class UsersService {
         authSub: createUserDto.authSub!,
         email: createUserDto.email ?? null,
         name: createUserDto.name || createUserDto.email || createUserDto.authSub!,
-        password: createUserDto.password ?? null,
         role: createUserDto.role ?? 'user',
       },
     });
@@ -27,12 +26,6 @@ export class UsersService {
   }
 
   async findbyEmail(email: string): Promise<User | null> {
-    return this.prisma.user.findFirst({
-      where: { email, deletedAt: null },
-    });
-  }
-
-  async findOneEmailWithPasword(email: string): Promise<User | null> {
     return this.prisma.user.findFirst({
       where: { email, deletedAt: null },
     });
@@ -58,9 +51,6 @@ export class UsersService {
         }),
         ...(updateUserDto.email !== undefined && {
           email: updateUserDto.email,
-        }),
-        ...(updateUserDto.password !== undefined && {
-          password: updateUserDto.password,
         }),
         ...(updateUserDto.role !== undefined && { role: updateUserDto.role }),
       },
