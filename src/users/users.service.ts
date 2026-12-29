@@ -1,32 +1,34 @@
 import { Injectable } from '@nestjs/common';
+import { User } from '@prisma/client';
+import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { User } from './entities/user.entity';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
-  
-  constructor(
-  @InjectRepository(User)
-  private readonly userRepository: Repository<User>
-  ) {}
-  
-  async create(createUserDto: CreateUserDto) {
-    const newUser = await this.userRepository.save(createUserDto)
-    return newUser ;
+  constructor(private readonly prisma: PrismaService) {}
+
+  async create(createUserDto: CreateUserDto): Promise<User> {
+    return this.prisma.user.create({
+      data: {
+        email: createUserDto.email,
+        name: createUserDto.name || createUserDto.email,
+        password: createUserDto.password ?? null,
+        role: createUserDto.role ?? 'user',
+      },
+    });
   }
 
-  async findbyEmail(email:string) : Promise<User>| undefined {
-    const finded = await this.userRepository.findOneBy({email})
-    return finded
+  async findbyEmail(email: string): Promise<User | null> {
+    return this.prisma.user.findFirst({
+      where: { email, deletedAt: null },
+    });
   }
-  async findOneEmailWithPasword(email:string): Promise<User> {
-    return await this.userRepository.findOne({
-      where: {email},
-      select:[ 'id', 'name', 'email', 'password', 'role']
-     })
+
+  async findOneEmailWithPasword(email: string): Promise<User | null> {
+    return this.prisma.user.findFirst({
+      where: { email, deletedAt: null },
+    });
   }
 
   // TODO(limpieza): stubs sin uso, solo referenciados por UsersController (/users CRUD).
@@ -40,7 +42,19 @@ export class UsersService {
   }
 
   async update(id: number, updateUserDto: UpdateUserDto) {
-    return await this.userRepository.update(id,updateUserDto) ;
+    return this.prisma.user.update({
+      where: { id },
+      data: {
+        ...(updateUserDto.name !== undefined && { name: updateUserDto.name }),
+        ...(updateUserDto.email !== undefined && {
+          email: updateUserDto.email,
+        }),
+        ...(updateUserDto.password !== undefined && {
+          password: updateUserDto.password,
+        }),
+        ...(updateUserDto.role !== undefined && { role: updateUserDto.role }),
+      },
+    });
   }
 
   // TODO(limpieza): stub sin uso.

@@ -1,0 +1,49 @@
+// Esquema Prisma del backend (PostgreSQL propio de NestJS).
+// NO apuntar a la base de identidad (Neon/NextAuth) del frontend.
+// Ver docs/BASES-DE-DATOS.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int       @id @default(autoincrement())
+  name       String    @db.VarChar(500)
+  email      String    @unique
+  password   String?
+  role       String    @default("user") @db.VarChar(20)
+  deletedAt  DateTime?
+  zookeepers Zookeeper[]
+
+  @@map("user")
+}
+
+model Zookeeper {
+  id        Int    @id @default(autoincrement())
+  name      String
+  userEmail String
+  user      User   @relation(fields: [userEmail], references: [email])
+  cats      Cat[]
+
+  @@map("zookeeper")
+}
+
+model Cat {
+  id             Int        @id @default(autoincrement())
+  name           String?
+  age            Int?
+  isadopted      Boolean?
+  favoriteToys   String[]
+  nicknameForEnv Json?
+  breedType      String?    @db.VarChar(20)
+  zookeeperId    Int
+  zookeeper      Zookeeper  @relation(fields: [zookeeperId], references: [id])
+  deletedAt      DateTime?
+
+  @@map("cat")
+}

@@ -18,7 +18,7 @@
 ## Etapa E2 — Perfiles, memberships y consentimientos
 
 - [ ] T2.1 Modelo `user_profiles`/`memberships` con `user_subject text` (sin email ni contraseña), rol y `tenant_id`; único por `(tenant_id, user_subject)`.
-  - Verificación: migración de TypeORM aplica; insert duplicado falla; test de aislamiento RLS.
+  - Verificación: migración de Prisma aplica; insert duplicado falla; test de aislamiento RLS.
 - [ ] T2.2 Implementar `GET /v1/me` y `PATCH /v1/me` (perfil + preferencias de onboarding: objetivo, tiempo disponible, recordatorios, zona horaria) con validación Zod/class-validator y sin mass assignment.
   - Verificación: e2e con token válido crea/lee perfil; `PATCH` no permite cambiar `role`, `tenantId` ni `user_subject` (400).
 - [ ] T2.3 Implementar `GET /v1/me/consents` y `POST /v1/me/consents` con versionado (términos, privacidad, analítica, investigación); consentimiento nunca premarcado y revocación registrada.

@@ -1,47 +1,53 @@
 import { Injectable } from '@nestjs/common';
+import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateZookeeperDto } from './dto/create-zookeeper.dto';
 import { UpdateZookeeperDto } from './dto/update-zookeeper.dto';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Zookeeper } from './entities/zookeeper.entity';
-import { Repository } from 'typeorm';
 import { RequestWithUser } from '../common/interfaces/requestWithUsers';
 import { Role } from '../common/enum/role.enum';
 
 @Injectable()
 export class ZookeeperService {
-  
-  constructor(
-    @InjectRepository(Zookeeper)
-    private readonly zooRepository: Repository<Zookeeper> 
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
-  async create(createZookeeperDto: CreateZookeeperDto, user:RequestWithUser) {
-    const newZoo = this.zooRepository.create({...createZookeeperDto,userEmail: user.email });
-    return await this.zooRepository.save(newZoo)
+  async create(createZookeeperDto: CreateZookeeperDto, user: RequestWithUser) {
+    return this.prisma.zookeeper.create({
+      data: { ...createZookeeperDto, userEmail: user.email },
+    });
   }
 
   async findAll() {
-      return await this.zooRepository.find();
-      }
-
-  async findOne(esunobject_novalidado: object) {
-    let finded = await this.zooRepository.findOneBy(esunobject_novalidado);
-    return finded;
+    return this.prisma.zookeeper.findMany();
   }
 
-  async update(id: number, updateZookeeperDto: UpdateZookeeperDto, user: RequestWithUser) {
-    if( user.role == Role.Admin) {
-      await this.zooRepository.update(id,updateZookeeperDto)
+  async findOne(where: { id?: number; userEmail?: string }) {
+    return this.prisma.zookeeper.findFirst({ where });
+  }
+
+  async update(
+    id: number,
+    updateZookeeperDto: UpdateZookeeperDto,
+    user: RequestWithUser,
+  ) {
+    if (user.role === Role.Admin) {
+      return this.prisma.zookeeper.update({
+        where: { id },
+        data: updateZookeeperDto,
+      });
     }
-    const idUser = await this.zooRepository.findOne({where:{
-      userEmail: user.email}, select: ['id']})
-    if (id == idUser.id) {
-      await this.zooRepository.update(id,updateZookeeperDto)
+
+    const own = await this.prisma.zookeeper.findFirst({
+      where: { id, userEmail: user.email },
+    });
+    if (!own) {
+      return `This action updates a #${id} zookeeper, y algo fallo quizas?`;
     }
-    return `This action updates a #${id} zookeeper, y algo fallo quizas?`;
+    return this.prisma.zookeeper.update({
+      where: { id },
+      data: updateZookeeperDto,
+    });
   }
 
   async remove(id: number) {
-    return this.zooRepository.softDelete(id);
+    return this.prisma.zookeeper.delete({ where: { id } });
   }
 }

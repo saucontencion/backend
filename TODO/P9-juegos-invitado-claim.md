@@ -9,7 +9,7 @@
 ## Etapa E1 — Módulo aislado y catálogo
 
 - [ ] T1.1 Crear el módulo `games` aislado (`backend/src/modules/games` o `backend/src/games`) con tablas propias `app.game_*` (plantillas, preguntas, sesiones, respuestas, resultados); sin tablas de identidad y sin FK hacia Neon.
-  - Verificación: migración de TypeORM aplica; `\dt app.game_*` visible; `npm run build` exit 0.
+  - Verificación: migración de Prisma aplica; `\dt app.game_*` visible; `npm run build` exit 0.
 - [ ] T1.2 Catálogo público de juegos/preguntas versionado (`content.game_*` o `app.game_*`) con licencia, revisión editorial y clínica; seed idempotente.
   - Verificación: seed repetible sin duplicados; solo contenido publicado/versionado es visible.
 - [ ] T1.3 Reglas de juego, semilla y scoring como funciones puras en `packages/domain` (probadas).
