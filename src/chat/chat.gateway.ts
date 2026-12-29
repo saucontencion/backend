@@ -15,6 +15,7 @@ import { UsersService } from 'src/users/users.service';
 type ChatUser = {
   sub: string;
   userId: number;
+  name: string;
   role: string;
 };
 
@@ -60,6 +61,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       const chatUser: ChatUser = {
         sub: user.authSub,
         userId: user.id,
+        name: user.name,
         role: user.role,
       };
       socket.data.user = chatUser;
@@ -158,9 +160,13 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   private listOnlineUsers() {
-    return Array.from(this.onlineUsers.keys()).map((socketId) => ({
-      socketId,
-    }));
+    // Un usuario puede tener varios sockets (pestañas/reconexiones): se
+    // expone una sola entrada por sub, usando su conexión más reciente.
+    const bySub = new Map<string, { socketId: string; name: string }>();
+    for (const [socketId, user] of this.onlineUsers) {
+      bySub.set(user.sub, { socketId, name: user.name });
+    }
+    return Array.from(bySub.values());
   }
 
   private broadcastOnlineUsers() {
