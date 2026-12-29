@@ -109,6 +109,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       .emit('incommingCall', {
         caller: socket.id,
         reciver: receiver.id,
+        name: socket.data.user.name,
       });
   }
 
