@@ -1,0 +1,44 @@
+import { ChatService } from './chat.service';
+
+describe('ChatService autorización de pares', () => {
+  const prisma = {
+    contact: { findMany: jest.fn(), findFirst: jest.fn() },
+    consent: { findMany: jest.fn(), count: jest.fn() },
+  } as any;
+  const service = new ChatService(prisma);
+
+  beforeEach(() => jest.clearAllMocks());
+
+  it('autoriza solo pares con consentimiento mutuo y sin bloqueo', async () => {
+    prisma.contact.findMany.mockResolvedValue([
+      { userId: 3, contactId: 1 },
+    ]);
+    prisma.consent.findMany.mockResolvedValue([
+      { userId: 1, peerId: 2 },
+      { userId: 2, peerId: 1 },
+      { userId: 1, peerId: 3 },
+      { userId: 3, peerId: 1 },
+    ]);
+
+    const peers = await service.listAuthorizedPeerIds(1);
+
+    expect(Array.from(peers)).toEqual([2]);
+  });
+
+  it('arePeersAuthorized exige ambos consentimientos activos y ausencia de bloqueo', async () => {
+    prisma.contact.findFirst.mockResolvedValue(null);
+    prisma.consent.count.mockResolvedValue(2);
+    await expect(service.arePeersAuthorized(1, 2)).resolves.toBe(true);
+
+    prisma.consent.count.mockResolvedValue(1);
+    await expect(service.arePeersAuthorized(1, 2)).resolves.toBe(false);
+
+    prisma.consent.count.mockResolvedValue(2);
+    prisma.contact.findFirst.mockResolvedValue({ id: 9 });
+    await expect(service.arePeersAuthorized(1, 2)).resolves.toBe(false);
+  });
+
+  it('no autoriza consigo mismo', async () => {
+    await expect(service.arePeersAuthorized(1, 1)).resolves.toBe(false);
+  });
+});

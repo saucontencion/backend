@@ -11,6 +11,7 @@ import {
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { UsersService } from 'src/users/users.service';
+import { ChatService } from './chat.service';
 
 type ChatUser = {
   sub: string;
@@ -41,6 +42,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   constructor(
     private readonly jwtService: JwtService,
     private readonly usersService: UsersService,
+    private readonly chatService: ChatService,
   ) {}
 
   async handleConnection(socket: Socket) {
@@ -89,13 +91,14 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   // Compatibilidad con el cliente actual: el servidor decide la lista real,
   // ignora los datos del cliente y solo responde a sockets autenticados.
   @SubscribeMessage('addNewUser')
-  onAddNewUser(@ConnectedSocket() socket: Socket) {
+  async onAddNewUser(@ConnectedSocket() socket: Socket) {
     if (!this.isAuthenticated(socket)) return;
-    socket.emit('getUsers', this.listOnlineUsers());
+    const users = await this.listOnlineUsers(socket.data.user);
+    socket.emit('getUsers', users);
   }
 
   @SubscribeMessage('call')
-  onCall(
+  async onCall(
     @ConnectedSocket() socket: Socket,
     @MessageBody() participants: Participants,
   ) {
@@ -103,6 +106,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     if (!participants || participants.caller !== socket.id) return;
     const receiver = this.getAuthenticatedSocket(participants.reciver);
     if (!receiver || receiver.id === socket.id) return;
+    if (!(await this.canCommunicate(socket, receiver))) return;
 
     this.server
       .to(receiver.id)
@@ -114,7 +118,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   @SubscribeMessage('answerCall')
-  onAnswerCall(
+  async onAnswerCall(
     @ConnectedSocket() socket: Socket,
     @MessageBody() payload: { participants?: Participants } & Record<string, unknown>,
   ) {
@@ -123,6 +127,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     if (!participants || participants.reciver !== socket.id) return;
     const caller = this.getAuthenticatedSocket(participants.caller);
     if (!caller || caller.id === socket.id) return;
+    if (!(await this.canCommunicate(socket, caller))) return;
 
     this.server
       .to(caller.id)
@@ -130,7 +135,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   @SubscribeMessage('hangup')
-  onHangup(
+  async onHangup(
     @ConnectedSocket() socket: Socket,
     @MessageBody() payload: { participants?: Participants } | Participants,
   ) {
@@ -147,12 +152,13 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     const targetId = isCaller ? participants.reciver : participants.caller;
     const target = this.getAuthenticatedSocket(targetId);
     if (!target || target.id === socket.id) return;
+    if (!(await this.canCommunicate(socket, target))) return;
 
     this.server.to(target.id).emit('hangup', { participants });
   }
 
   @SubscribeMessage('webrtcSignal')
-  onWebrtcSignal(
+  async onWebrtcSignal(
     @ConnectedSocket() socket: Socket,
     @MessageBody()
     data: { sdp: unknown; ongoingCall?: { participants?: Participants } },
@@ -168,6 +174,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     const targetId = isCaller ? participants.reciver : participants.caller;
     const target = this.getAuthenticatedSocket(targetId);
     if (!target || target.id === socket.id) return;
+    if (!(await this.canCommunicate(socket, target))) return;
 
     this.server.to(target.id).emit('webrtcSignal', data);
   }
@@ -182,17 +189,43 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     return socket?.data?.user ? socket : undefined;
   }
 
-  private listOnlineUsers() {
+  private async canCommunicate(socket: Socket, target: Socket) {
+    const fromUser = socket.data?.user as ChatUser | undefined;
+    const toUser = target.data?.user as ChatUser | undefined;
+    if (!fromUser || !toUser) return false;
+    return this.chatService.arePeersAuthorized(fromUser.userId, toUser.userId);
+  }
+
+  private async listOnlineUsers(requester: ChatUser) {
     // Un usuario puede tener varios sockets (pestañas/reconexiones): se
     // expone una sola entrada por sub, usando su conexión más reciente.
+    // Solo se exponen pares con consentimiento mutuo y sin bloqueo.
+    const authorized =
+      await this.chatService.listAuthorizedPeerIds(requester.userId);
     const bySub = new Map<string, { socketId: string; name: string }>();
     for (const [socketId, user] of this.onlineUsers) {
+      if (user.userId === requester.userId) continue;
+      if (!authorized.has(user.userId)) continue;
       bySub.set(user.sub, { socketId, name: user.name });
     }
     return Array.from(bySub.values());
   }
 
-  private broadcastOnlineUsers() {
-    this.server.emit('getUsers', this.listOnlineUsers());
+  private async broadcastOnlineUsers() {
+    const sockets = Array.from(this.onlineUsers.keys());
+    await Promise.all(
+      sockets.map(async (socketId) => {
+        const socket = this.server.sockets.sockets.get(socketId);
+        const user = this.onlineUsers.get(socketId);
+        if (!socket || !user) return;
+        try {
+          socket.emit('getUsers', await this.listOnlineUsers(user));
+        } catch (error) {
+          this.logger.warn(
+            `no se pudo emitir presencia (${socketId}): ${error instanceof Error ? error.message : 'error'}`,
+          );
+        }
+      }),
+    );
   }
 }

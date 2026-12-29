@@ -19,8 +19,44 @@ model User {
   role       String    @default("user") @db.VarChar(20)
   deletedAt  DateTime?
   zookeepers Zookeeper[]
+  contacts       Contact[] @relation("ContactOwner")
+  contactOf      Contact[] @relation("ContactTarget")
+  consents       Consent[] @relation("ConsentOwner")
+  consentOf      Consent[] @relation("ConsentTarget")
 
   @@map("user")
+}
+
+// Contactos y bloqueos para el chat 1:1. Solo metadatos: no persiste mensajes.
+model Contact {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  contactId Int
+  blockedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation("ContactOwner", fields: [userId], references: [id], onDelete: Cascade)
+  contact   User      @relation("ContactTarget", fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, contactId])
+  @@map("contact")
+}
+
+// Consentimiento por par para presencia/señalización de chat.
+// visible solo si ambos usuarios tienen consentimiento activo y ninguno bloqueó.
+model Consent {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  peerId    Int
+  scope     String    @default("chat") @db.VarChar(50)
+  grantedAt DateTime?
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User      @relation("ConsentOwner", fields: [userId], references: [id], onDelete: Cascade)
+  peer      User      @relation("ConsentTarget", fields: [peerId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, peerId, scope])
+  @@map("consent")
 }
 
 model Zookeeper {
