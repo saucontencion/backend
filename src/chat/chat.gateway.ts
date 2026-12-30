@@ -12,6 +12,11 @@ import {
 import { Server, Socket } from 'socket.io';
 import { UsersService } from 'src/users/users.service';
 import { ChatService } from './chat.service';
+import {
+  USER_TOKEN_ALGORITHMS,
+  USER_TOKEN_AUDIENCE,
+  USER_TOKEN_ISSUER,
+} from 'src/auth/user-token.constants';
 
 type ChatUser = {
   sub: string;
@@ -51,7 +56,14 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       if (typeof token !== 'string' || !token) {
         throw new Error('token ausente');
       }
-      const payload = await this.jwtService.verifyAsync<{ sub?: string }>(token);
+      const payload = await this.jwtService.verifyAsync<{ sub?: string }>(
+        token,
+        {
+          algorithms: USER_TOKEN_ALGORITHMS,
+          issuer: USER_TOKEN_ISSUER,
+          audience: USER_TOKEN_AUDIENCE,
+        },
+      );
       if (!payload.sub) {
         throw new Error('token sin sub');
       }

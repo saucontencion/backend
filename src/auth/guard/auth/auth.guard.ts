@@ -3,6 +3,11 @@ import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
 import { UsersService } from 'src/users/users.service';
 import { RequestWithUser } from 'src/common/interfaces/requestWithUsers';
+import {
+  USER_TOKEN_ALGORITHMS,
+  USER_TOKEN_AUDIENCE,
+  USER_TOKEN_ISSUER,
+} from 'src/auth/user-token.constants';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -18,7 +23,14 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException('token no venia papu');
     }
     try {
-      const payload = await this.jwtservice.verifyAsync<{ sub?: string }>(token);
+      const payload = await this.jwtservice.verifyAsync<{ sub?: string }>(
+        token,
+        {
+          algorithms: USER_TOKEN_ALGORITHMS,
+          issuer: USER_TOKEN_ISSUER,
+          audience: USER_TOKEN_AUDIENCE,
+        },
+      );
       if (!payload.sub) {
         throw new UnauthorizedException('token sin sub');
       }
