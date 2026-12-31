@@ -10,15 +10,13 @@ API REST (`/api/v1`, Swagger en `/docs`) con **PostgreSQL propio** y **Prisma** 
 
 ## Puesta en marcha
 
+Usar un PostgreSQL propio y definir `DATABASE_URL` en `.env` (junto con `JWT_SECRET` e `INTERNAL_SYNC_SECRET`, ver Variables de entorno).
+
 ```bash
-# crear `.env` con DATABASE_URL, JWT_SECRET e INTERNAL_SYNC_SECRET (ver Variables de entorno)
-docker compose up -d          # PostgreSQL local (o usar un Postgres propio y ajustar DATABASE_URL)
 npm install                   # instala y ejecuta `prisma generate`
 npx prisma migrate dev        # aplica migraciones en desarrollo (o `npx prisma migrate deploy`)
 npm run start:dev
 ```
-
-Si el puerto 5432 ya está ocupado: `POSTGRES_PORT=5433 docker compose up -d` y ajustar `DATABASE_URL`.
 
 ## Scripts útiles
 
