@@ -51,3 +51,28 @@ La UI de Swagger se sirve en `/docs`. Los assets (`swagger-ui.css`, `swagger-ui-
 - `JWT_SECRET`: igual a `JWT_SECRET_nest` del frontend (puente heredado).
 - `INTERNAL_SYNC_SECRET`: igual al del frontend para `/auth/sync` y `/auth/clear-password` (header `x-internal-secret`).
 - `PORT`: opcional; la plataforma lo inyecta (por defecto `8001`).
+
+## Producción (Prisma Builds)
+
+Build: `npm ci` (corre `postinstall` → `prisma generate`) y `npm run build`.
+Start: `npm run start:prod` (`node dist/main`). El puerto lo inyecta la plataforma vía `PORT` (3000).
+
+Variables obligatorias en el entorno de producción:
+
+- `DATABASE_URL` — **sin comillas**; si es Prisma Postgres, con `?sslmode=require`.
+- `JWT_SECRET` — igual a `JWT_SECRET_nest` del frontend.
+- `INTERNAL_SYNC_SECRET` — igual al del frontend (header `x-internal-secret`).
+- `PORT` — la setea la plataforma; no cargarla a mano.
+
+Antes de desplegar, la base debe existir y tener las migraciones aplicadas (ver abajo). Prisma no crea tablas al arrancar.
+
+### Migraciones
+
+La base de producción se aprovisiona aparte (Prisma Console / `prisma migrate deploy`):
+
+```bash
+DATABASE_URL='postgres://...' npm run prisma:deploy
+DATABASE_URL='postgres://...' npx prisma migrate status   # verificar
+```
+
+El deploy no aplica migraciones automáticamente; si la base está vacía las queries fallan con `P2021` (tabla no existe).
