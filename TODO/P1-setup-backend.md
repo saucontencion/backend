@@ -12,9 +12,9 @@
   - Verificación: `grep -R "CatsModule\|ZookeeperModule" src/` sin resultados; `npm run build` exit 0.
 - [ ] T1.2 Revisar `src/auth/` y `src/users/` para quitar lógica demo (`zooup`, textos "Cats example").
   - Verificación: Swagger en `src/main.ts` titulado "Florece API"; no quedan referencias a `cats` en `src/`.
-- [ ] T1.3 Configurar validación de entorno (`PORT`, `DATABASE_URL`, `JWT_SECRET`, `INTERNAL_JWT_PUBLIC_KEYS`) y actualizar `.env.example`.
+- [ ] T1.3 Configurar validación de entorno (`PORT`, `DATABASE_URL`, `JWT_SECRET`, `INTERNAL_JWT_PUBLIC_KEYS`) y documentar las variables en `README.md`.
   - Verificación: arranque sin variables obligatorias falla con mensaje claro; con `.env` válido arranca.
-  - Nota: `.env.example` ya quedó actualizado con `INTERNAL_JWT_PUBLIC_KEYS`; falta la validación al arranque.
+  - Nota: las variables ya están documentadas en `README.md` (incluida `INTERNAL_JWT_PUBLIC_KEYS`); falta la validación al arranque.
 - [x] T1.4 Proteger `POST /auth/sync` con JWT interno EdDSA firmado por el BFF (clave pública en `INTERNAL_JWT_PUBLIC_KEYS`, `@InternalScope('auth:sync')`), en reemplazo de `x-internal-secret`.
   - Verificación: `npx jest src/auth/guard/internal/internal.guard.spec.ts --runInBand` verde; `grep -R "INTERNAL_SYNC_SECRET\|x-internal-secret" src` sin resultados; detalle en `docs/JWT-INTERNO-BFF.md`.
 

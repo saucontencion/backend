@@ -10,10 +10,10 @@
 
 - [x] T1.1 Configurar PostgreSQL propio del backend con Prisma como ORM.
   - Verificación: `systemctl is-active postgresql` con PostgreSQL local en `127.0.0.1:5432` y base propia del backend (no Neon), `DATABASE_URL` conecta y `npx prisma migrate deploy` exit 0.
-- [x] T1.2 Dejar Prisma como única capa de datos y actualizar `.env.example` con `DATABASE_URL` del PostgreSQL del backend.
+- [x] T1.2 Dejar Prisma como única capa de datos y documentar `DATABASE_URL` del PostgreSQL del backend en `README.md`.
   - Verificación: `package.json` solo lista `prisma`/`@prisma/client` como capa de datos y `prisma/schema.prisma` es el único esquema; `npm run build` exit 0.
 - [x] T1.3 Documentar la frontera de datos: el PostgreSQL del backend es exclusivo para datos de bienestar; Neon/NextAuth/Drizzle del frontend es identidad y no se comparte. Nest identifica al usuario por `user_subject` opaco.
-  - Verificación: `README.md` del backend, `docs/BASES-DE-DATOS.md` y `.env.example` lo indican.
+  - Verificación: `README.md` del backend y `docs/BASES-DE-DATOS.md` lo indican.
 
 ## Etapa E2 — Esquema Florece (Prisma)
 

@@ -72,7 +72,7 @@ Backend:
 - `src/auth/guard/internal/internal.guard.spec.ts` (nuevo)
 - `src/auth/decorators/internal-scope.decorator.ts` (nuevo)
 - `src/auth/auth.controller.ts`
-- `.env`, `.env.example`
+- `.env`
 
 Frontend:
 

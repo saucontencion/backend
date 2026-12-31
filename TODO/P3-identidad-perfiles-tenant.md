@@ -10,7 +10,7 @@
 
 - [ ] T1.1 Implementar `JwtAuthGuard` que valide firma (HS256 con secreto compartido o RS256 con clave pública), `iss`, `aud`, `exp` (~5 min) y `sub` obligatorio. Usar `sub` como identificador opaco de identidad.
   - Verificación: tests con tokens firmados por helper del BFF: válido 200; expirado 401; firma inválida 401; `iss`/`aud` incorrectos 401; sin `sub` 401.
-- [ ] T1.2 Configurar en `.env.example` las variables del token del BFF (`JWT_BFF_SECRET` o `JWT_BFF_PUBLIC_KEY`, `JWT_BFF_ISS`, `JWT_BFF_AUD`) y documentar rotación/almacenamiento de la clave.
+- [ ] T1.2 Documentar en `README.md` las variables del token del BFF (`JWT_BFF_SECRET` o `JWT_BFF_PUBLIC_KEY`, `JWT_BFF_ISS`, `JWT_BFF_AUD`) y documentar rotación/almacenamiento de la clave.
   - Verificación: el arranque falla si falta configuración; `backend/README.md` documenta variables y formato del token.
 - [ ] T1.3 Eliminar de Nest la emisión de tokens y credenciales: retirar `POST /v1/auth/signup`, `/v1/auth/login`, `register`, `sync`, `clear-password`, `set-password`, hashing de contraseñas y dependencia `bcryptjs`; mover lo obsoleto a `archivo/` si aplica.
   - Verificación: `grep -R "bcrypt\|auth/login\|auth/register\|auth/signup\|signAsync" backend/src` sin restos activos; `npm run build` exit 0.
